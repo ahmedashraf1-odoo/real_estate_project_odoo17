@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# IDE
+.idea/
+.vscode/
+
+# Virtual Environments
+.venv/
+venv/
+
+# Logs
+*.log
+
+# Local Configuration
+odoo.conf
+
+# OS
+.DS_Store
+Thumbs.db
