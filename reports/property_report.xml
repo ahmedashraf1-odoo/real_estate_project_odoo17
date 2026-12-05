@@ -1,0 +1,65 @@
+<!--<odoo>-->
+<!--    <template id="property_template" name="Property Template">-->
+<!--        <t t-call="web.html_container">-->
+<!--            <div class="container mt-5">-->
+<!--                <h2 class="mb-4">Properties</h2>-->
+<!--                <div class="row">-->
+<!--                    <t t-foreach="properties" t-as="property">-->
+<!--                        <div class="col-md-4 mb-4">-->
+<!--                            <div class="card shadow-sm">-->
+<!--                                <div class="card-body">-->
+<!--                                    &lt;!&ndash; Property Name &ndash;&gt;-->
+<!--                                    <h4 class="card-title">-->
+<!--                                        <t t-esc="property.name"/>-->
+<!--                                    </h4>-->
+<!--                                    &lt;!&ndash; Description &ndash;&gt;-->
+<!--                                    <p class="card-text">-->
+<!--                                        <t t-esc="property.description"/>-->
+<!--                                    </p>-->
+<!--                                    &lt;!&ndash; Monthly Rent &ndash;&gt;-->
+<!--                                    <p>-->
+<!--                                        <strong>Monthly Rent:</strong>-->
+<!--                                        <t t-esc="property.price"/> EGP-->
+<!--                                    </p>-->
+<!--                                    &lt;!&ndash; Bedrooms &ndash;&gt;-->
+<!--                                    <p>-->
+<!--                                        <strong>Bedrooms:</strong>-->
+<!--                                        <t t-esc="property.bedrooms"/>-->
+<!--                                    </p>-->
+<!--                                    &lt;!&ndash; Property Type &ndash;&gt;-->
+<!--                                    <p>-->
+<!--                                        <strong>Property Type:</strong>-->
+<!--                                        <t t-esc="dict(property._fields['property_type'].selection).get(property.property_type)"/>-->
+<!--                                    </p>-->
+<!--                                    &lt;!&ndash; Availability &ndash;&gt;-->
+<!--                                    <p>-->
+<!--                                        <strong>Status:</strong>-->
+<!--                                        <t t-if="property.available">-->
+<!--                                            <span class="badge bg-success">-->
+<!--                                                Available-->
+<!--                                            </span>-->
+<!--                                        </t>-->
+<!--                                        <t t-else="">-->
+<!--                                            <span class="badge bg-danger">-->
+<!--                                                Not Available-->
+<!--                                            </span>-->
+<!--                                        </t>-->
+<!--                                    </p>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+<!--                    </t>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </t>-->
+<!--    </template>-->
+
+<!--    <record id="property_report" model="ir.actions.report">-->
+<!--        <field name="name">Property Report</field>-->
+<!--        <field name="model">property</field>-->
+<!--        <field name="report_type">qweb-pdf</field>-->
+<!--        <field name="report_name">real_estate_project.property_template</field>-->
+<!--        <field name="binding_model_id" ref="model_property"/>-->
+<!--    </record>-->
+<!--</odoo>-->
