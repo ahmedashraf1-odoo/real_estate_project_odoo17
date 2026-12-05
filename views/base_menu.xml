@@ -17,11 +17,11 @@
         name="Tenants"
         parent="real_estate_root_menu"
     />
-    <!-- Leases_Menu -->
-<!--    <menuitem-->
-<!--        id="lease_menu"-->
-<!--        name="Leases"-->
-<!--        parent="real_estate_root_menu"-->
-<!--    />-->
+     Leases_Menu
+    <menuitem
+        id="lease_menu"
+        name="Leases"
+        parent="real_estate_root_menu"
+    />
 
 </odoo>

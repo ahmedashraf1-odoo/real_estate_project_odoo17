@@ -5,7 +5,12 @@ class Lease(models.Model):
     _description = 'Lease'
     _inherit = ['mail.thread','mail.activity.mixin']
 
-    name = fields.Char(string='Lease Reference', required=True, readonly=True, default='New')
+    name = fields.Char(
+        string="Lease Reference",
+        readonly=True,
+        copy=False,
+        default=lambda self: self.env['ir.sequence'].next_by_code('lease.sequence')
+    )
     property_id = fields.Many2one(
         'property',
         string='Property',

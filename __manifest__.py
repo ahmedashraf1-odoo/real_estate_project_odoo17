@@ -11,12 +11,15 @@
         'views/base_menu.xml',
         'views/property_view.xml',
         'views/tenant_view.xml',
+        'views/crm_lead_custom.xml',
+        'views/lease_view.xml',
+        'data/lease_sequence.xml',
         # 'reports/property_report.xml'
 
 
     ],
     'assets': {
-        'web.assets_backend': ['real_estate_project/static/src/css/property.css'
+        'web.assets_backend': ['real_estate_project/static/src/css/tree.css'
                                ]
     },
     'application': True,

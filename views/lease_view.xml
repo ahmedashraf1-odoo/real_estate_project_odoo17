@@ -1,86 +1,115 @@
-<!--<odoo>-->
-<!--    &lt;!&ndash; Lease List View (Tree) &ndash;&gt;-->
-<!--    <record id="view_lease_tree" model="ir.ui.view">-->
-<!--        <field name="name">Lease tree</field>-->
-<!--        <field name="model">lease</field>-->
-<!--        <field name="arch" type="xml">-->
-<!--            <tree class="header_custom" string="Leases">-->
-<!--                <field name="name"/>-->
-<!--                <field name="property_id"/>-->
-<!--                <field name="tenant_id"/>-->
-<!--                <field name="start_date"/>-->
-<!--                <field name="end_date"/>-->
-<!--                <field name="monthly_rent"/>-->
-<!--                <field name="deposit_paid"/>-->
-<!--            </tree>-->
-<!--        </field>-->
-<!--    </record>-->
+<odoo>
+  <!-- Tree View -->
+    <record id="lease_view_tree" model="ir.ui.view">
+        <field name="name">lease tree</field>
+        <field name="model">lease</field>
+        <field name="arch" type="xml">
+            <tree class="header_custom">
+                <field name="name"/>
+                <field name="property_id"/>
+                <field name="tenant_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="monthly_rent"/>
+                <field name="deposit_paid"/>
+            </tree>
+        </field>
+    </record>
 
-<!--    &lt;!&ndash; Form View &ndash;&gt;-->
-<!--    <record id="lease_view_form" model="ir.ui.view">-->
-<!--        <field name="name">lease form</field>-->
-<!--        <field name="model">lease</field>-->
-<!--        <field name="arch" type="xml">-->
-<!--            <form>-->
-<!--                <sheet>-->
-<!--                    <div class="oe_title">-->
-<!--                        <label for="name"/>-->
-<!--                        <h1>-->
-<!--                            <field name="name"/>-->
-<!--                        </h1>-->
-<!--                    </div>-->
+    <!-- Form View -->
+    <record id="lease_view_form" model="ir.ui.view">
+        <field name="name">lease form</field>
+        <field name="model">lease</field>
+        <field name="arch" type="xml">
+            <form string="Lease">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
 
-<!--                    <group >-->
-<!--                        <group >-->
-<!--                            <field name="email"/>-->
-<!--                            <field name="phone"/>-->
-<!--                            <field name="mobile"/>-->
-<!--                            <field name="city"/>-->
-<!--                        </group>-->
-<!--                        <group >-->
-<!--                            <field name="date_joined"/>-->
-<!--                            <field name="date_of_birth"/>-->
-<!--                            <field name="active"/>-->
-<!--                        </group>-->
-<!--                    </group>-->
-<!--                   <notebook>-->
-<!--                        <page string="Notes">-->
-<!--                            <field name="notes"/>-->
-<!--                        </page>-->
-<!--                    </notebook>-->
-<!--                </sheet>-->
-<!--                &lt;!&ndash; Chatter  &ndash;&gt;-->
-<!--                <div class="oe_chatter">-->
-<!--                    <field name="message_follower_ids" widget="mail_followers" />-->
-<!--                    <field name="activity_ids" widget="mail_activity" />-->
-<!--                    <field name="message_ids" widget="mail_thread" />-->
-<!--                </div>-->
-<!--            </form>-->
-<!--        </field>-->
-<!--    </record>-->
+                    <group>
+                        <group string="Lease Info">
+                            <field name="property_id"/>
+                            <field name="tenant_id"/>
+                            <field name="monthly_rent"/>
+                            <field name="deposit_paid"/>
+                        </group>
 
-<!--    &lt;!&ndash; Search View &ndash;&gt;-->
-<!--    <record id="lease_view_search" model="ir.ui.view">-->
-<!--        <field name="name">lease search</field>-->
-<!--        <field name="model">lease</field>-->
-<!--        <field name="arch" type="xml">-->
-<!--            <search>-->
-<!--                <field name="name"/>-->
-<!--            </search>-->
-<!--        </field>-->
-<!--    </record>-->
+                        <group string="Lease Duration">
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                    </group>
+                </sheet>
+                <!-- Chatter  -->
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" />
+                    <field name="activity_ids" widget="mail_activity" />
+                    <field name="message_ids" widget="mail_thread" />
+                </div>
+            </form>
+        </field>
+    </record>
 
-<!--    &lt;!&ndash;lease Window action &ndash;&gt;-->
-<!--    <record id="lease_action" model="ir.actions.act_window">-->
-<!--        <field name="name">Lease </field>-->
-<!--        <field name="res_model">lease</field>-->
-<!--    </record>-->
+    <!-- Search View -->
+    <record id="lease_view_search" model="ir.ui.view">
+        <field name="name">lease search</field>
+        <field name="model">lease</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
 
-<!--    &lt;!&ndash; Leases_Menu &ndash;&gt;-->
-<!--    <menuitem-->
-<!--        id="lease_menu_item"-->
-<!--        name="Leases"-->
-<!--        parent="lease_menu"-->
-<!--        action="lease_action"-->
-<!--    />-->
-<!--</odoo>-->
+    <!-- lease Kanban View -->
+    <record id="view_lease_kanban" model="ir.ui.view">
+        <field name="name">lease kanban</field>
+        <field name="model">lease</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="property_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </strong>
+                                <div class="mt-1">
+                                    <field name="property_id" widget="property_id"/>
+                                </div>
+                                <div class="text-muted mt-1">
+                                    Start Date: <field name="start_date"/>
+                                </div>
+                                <div class="text-muted mt-2">
+                                    End Date: <field name="end_date"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!--lease Window action -->
+    <record id="lease_action" model="ir.actions.act_window">
+        <field name="name">Lease </field>
+        <field name="res_model">lease</field>
+        <field name="view_mode">tree,form,kanban</field>
+    </record>
+
+    <!-- Leases_Menu -->
+    <menuitem
+        id="lease_menu_item"
+        name="Leases"
+        parent="lease_menu"
+        action="lease_action"
+    />
+</odoo>
