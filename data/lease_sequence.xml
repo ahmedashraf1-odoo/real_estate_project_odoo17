@@ -3,8 +3,10 @@
         <record id="lease_sequence" model="ir.sequence">
             <field name="name">Lease Sequence</field>
             <field name="code">lease.sequence</field>
-            <field name="prefix">LEASE</field>
+            <field name="prefix">LEASE/%(year)s/</field>
             <field name="padding">4</field>
+            <!--  بستخدم الحته دي ف ال Multi Company-->
+<!--        <field name="company_id" eval="False"/>-->
         </record>
     </data>
 </odoo>

@@ -7,6 +7,7 @@
     'depends': ['base','mail','crm'
                 ],
     'data': [
+        'security/security.xml',
         'security/ir.model.access.csv',
         'views/base_menu.xml',
         'views/property_view.xml',
@@ -14,6 +15,7 @@
         'views/crm_lead_custom.xml',
         'views/lease_view.xml',
         'data/lease_sequence.xml',
+        'views/contact_custom_view.xml'
         # 'reports/property_report.xml'
 
 

@@ -1,0 +1,19 @@
+<odoo>
+    <!-- Real Estate Category -->
+    <record id="category_real_estate" model="ir.module.category">
+        <field name="name">Real Estate</field>
+    </record>
+
+    <!-- Group Manager -->
+    <record id="group_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="category_id" ref="category_real_estate"/>
+    </record>
+
+    <!-- Group User -->
+    <record id="group_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="category_real_estate"/>
+    </record>
+
+</odoo>

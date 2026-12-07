@@ -22,6 +22,13 @@
         <field name="model">lease</field>
         <field name="arch" type="xml">
             <form string="Lease">
+                <header>
+                    <button name="mark_as_draft" string="Draft" type="object" invisible="state == 'draft'"  class="oe_highlight"/>
+                    <button name="mark_as_active" string="Active" type="object" invisible="state == 'active'"  class="oe_highlight"/>
+                    <button name="mark_as_at_risk" string="At Risk" type="object" invisible="state == 'at_risk'"  class="oe_highlight"/>
+                    <button name="get_tenant_name" string="Get Tenant Name" type="object"   class="oe_highlight"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
                 <sheet>
                     <div class="oe_title">
                         <h1>
@@ -33,21 +40,26 @@
                         <group string="Lease Info">
                             <field name="property_id"/>
                             <field name="tenant_id"/>
-                            <field name="monthly_rent"/>
-                            <field name="deposit_paid"/>
+                            <field name="monthly_rent" readonly='True'/>
+                            <field name="deposit_paid" readonly='True'/>
                         </group>
 
                         <group string="Lease Duration">
-                            <field name="start_date"/>
+                            <field name="start_date" readonly="1"/>
                             <field name="end_date"/>
                         </group>
                     </group>
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
                 </sheet>
                 <!-- Chatter  -->
                 <div class="oe_chatter">
-                    <field name="message_follower_ids" widget="mail_followers" />
-                    <field name="activity_ids" widget="mail_activity" />
-                    <field name="message_ids" widget="mail_thread" />
+                    <field name="message_follower_ids" />
+                    <field name="activity_ids"  />
+                    <field name="message_ids"  />
                 </div>
             </form>
         </field>
@@ -60,6 +72,10 @@
         <field name="arch" type="xml">
             <search>
                 <field name="name"/>
+                 <!-- Filter -->
+                <filter name="monthly_rent" string="Monthly Rent" domain="[('monthly_rent','>=',5000)]"/>
+                <!-- Group By  -->
+                <filter name="property" string="Property" context="{'group_by':'property_id'}"/>
             </search>
         </field>
     </record>

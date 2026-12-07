@@ -12,7 +12,7 @@ class Contact(models.Model):
     ], string="Property Type", default='villa')
 
     phone = fields.Char(string="Phone",required=True)
-
+    is_tenant = fields.Boolean()
     def toggle_active(self):
         res = super(Contact, self).toggle_active()
         for rec in self:

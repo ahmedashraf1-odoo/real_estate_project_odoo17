@@ -10,6 +10,7 @@
                 <field name="phone"/>
                 <field name="mobile"/>
                 <field name="city"/>
+                <field name="property_type"/>
                 <field name="date_joined"/>
                 <field name="date_of_birth"/>
                 <field name="notes"/>
@@ -25,24 +26,29 @@
         <field name="model">tenant</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                        <button name="get_tenant_name" string="Get Tenant Name" type="object" class="oe_highlight"/>
+                </header>
                 <sheet>
                     <div class="oe_title">
                         <label for="name"/>
                         <h1>
-                            <field name="name"/>
+                            <field name="name" required="1"/>
                         </h1>
                     </div>
 
                     <group >
                         <group >
-                            <field name="email"/>
+                            <field name="email" required='1'/>
                             <field name="phone"/>
                             <field name="mobile"/>
                             <field name="city"/>
                         </group>
                         <group >
-                            <field name="date_joined"/>
-                            <field name="date_of_birth"/>
+                            <field name="property_type"/>
+                            <field name="date_joined" readonly="1"/>
+                            <field name="date_of_birth" required="1"/>
+                            <field name="age" readonly="1"/>
                             <field name="active"/>
                         </group>
                     </group>
@@ -54,9 +60,9 @@
                 </sheet>
                 <!-- Chatter  -->
                 <div class="oe_chatter">
-                    <field name="message_follower_ids" widget="mail_followers" />
-                    <field name="activity_ids" widget="mail_activity" />
-                    <field name="message_ids" widget="mail_thread" />
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"  />
+                    <field name="message_ids"  />
                 </div>
             </form>
         </field>

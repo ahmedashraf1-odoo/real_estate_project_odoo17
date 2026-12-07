@@ -10,6 +10,16 @@
             <field name="user_id" position="attributes">
                 <attribute name="string">sales man</attribute>
             </field>
+            <field name="user_id" position="attributes">
+                <!-- علشان اخلى الفيلد دا يكون required -->
+                <attribute name="required">True</attribute>
+            </field>
+            <xpath expr="//sheet" position="inside">
+                <field name="is_tenant" />
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="create_tenant" string="Create Tenant" type="object" invisible="is_tenant" class="oe_highlight"/>
+            </xpath>
         </field>
     </record>
 </odoo>
