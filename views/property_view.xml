@@ -12,6 +12,7 @@
                 <field name="available"/>
                 <field name="square_feet"/>
                 <field name="agent_id"/>
+                <field name="monthly_revenue"/>
                 <field name="property_type"/>
 
             </tree>
@@ -30,6 +31,16 @@
                         <button name="display_available_property" string="Display Available Property" type="object"  class="oe_highlight"/>
                 </header>
                 <sheet>
+                      <!-- Smart Buttons -->
+                    <div class="oe_button_box" name="button_box">
+                         <button name="action_view_leases"
+                                 type="object"
+                                 class="oe_stat_button"
+                                 icon="fa-file-text-o">
+                                <field name="lease_count" widget="statinfo" string="Leases"/>
+
+                        </button>
+                    </div>
                     <div class="oe_title">
                         <label for="name"/>
                         <h1>
@@ -40,18 +51,30 @@
                     <group>
                         <group string="Property Details">
                             <field name="property_type"/>
-                            <field name="price"/>
+                            <field name="price" groups="real_estate_project.group_property_manager"/>
                             <field name="bedrooms"/>
                             <field name="available"/>
                         </group>
                         <group string="Additional Info">
                             <field name="square_feet"/>
+                            <field name="monthly_revenue"/>
                             <field name="agent_id"/>
                         </group>
                     </group>
                     <notebook>
                         <page string="Description">
                             <field name="description"/>
+                        </page>
+                        <page string="Lease Details">
+                            <field name="lease_ids" redonly="1" no_open="1" >
+                                <tree create="false" edit="0"  delete="false">
+                                    <field name="name"/>
+                                    <field name="tenant_id"/>
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                    <field name="monthly_rent"/>
+                                </tree>
+                            </field>
                         </page>
                     </notebook>
                 </sheet>

@@ -1,4 +1,6 @@
 from odoo import models, fields, api
+from odoo.exceptions import AccessError
+
 
 class Property(models.Model):
     _name = 'property'
@@ -21,28 +23,72 @@ class Property(models.Model):
         ('commercial', 'Commercial'),
     ],string='Property Type',required=True)
 
+    "Relationship between Property and Lease"
+    lease_ids=fields.One2many('lease','property_id',string='Leases')
+
+    # region _compute_monthly_revenue
+    monthly_revenue = fields.Float(string='Monthly Revenue',compute='_compute_monthly_revenue')
+
+    @api.depends('lease_ids.state','lease_ids.monthly_rent')
+    def _compute_monthly_revenue(self ):
+        for rec in self:
+            active_leases=rec.lease_ids.filtered(lambda lease: lease.state != 'expired' and lease.state != 'cancelled')
+            rec.monthly_revenue = sum(active_leases.mapped('monthly_rent'))
+
+    # endregion
+
+    # region mark_as_available
     def mark_as_available(self):
         """Mark property as available"""
+        if not self.env.user.has_group('real_estate_project.group_property_manager'):
+            raise AccessError("Only Property Managers can mark properties as available.")
         for rec in self:
             rec.write({'available': True, 'description':rec.name})
 
+    # endregion
 
+    # region mark_as_not_available
     def mark_as_not_available(self):
         """Mark property as not available"""
         for rec in self:
             rec.write({'available': False ,'description': rec.name})
 
+    # endregion
 
+    # region display_available_property
     def display_available_property(self):
         available_property= self.search([('available','=',True)])
         print("Available Property",available_property.mapped('name'))
         for rec in self :
             rec.write({'description':available_property.mapped('name')})
 
-    'override copy'
+    # endregion
+
+    # region Override Copy
     def copy(self,default=None):
         default= {}
         default.update({'price':'0'})
         return super().copy(default)
 
+    # endregion
+
+    lease_count = fields.Integer( string="Lease Count",compute="_compute_lease_count")
+
+    def _compute_lease_count(self):
+        for rec in self:
+            rec.lease_count = len(rec.lease_ids)
+
+    def action_view_leases(self):
+        self.ensure_one()
+
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Leases',
+            'res_model': 'lease',
+            'view_mode': 'tree,form',
+            'domain': [('property_id', '=', self.id)],
+            'context': {
+                'default_property_id': self.id
+            }
+        }
 

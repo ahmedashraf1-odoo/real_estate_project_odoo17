@@ -4,6 +4,7 @@ class Contact(models.Model):
 
     _inherit = 'res.partner'
 
+
     property_type = fields.Selection([
         ('apartment', 'Apartment'),
         ('house', 'House'),

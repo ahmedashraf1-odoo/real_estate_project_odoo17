@@ -1,19 +1,91 @@
 <odoo>
-    <!-- Real Estate Category -->
-    <record id="category_real_estate" model="ir.module.category">
-        <field name="name">Real Estate</field>
+    <!-- Real Estate Property Category -->
+    <record id="category_property" model="ir.module.category">
+        <field name="name">Real Estate Property </field>
     </record>
 
-    <!-- Group Manager -->
-    <record id="group_manager" model="res.groups">
-        <field name="name">Manager</field>
-        <field name="category_id" ref="category_real_estate"/>
+    <!-- Group Property User -->
+     <record id="group_agent" model="res.groups">
+         <field name="name">Property User</field>
+         <field name="category_id" ref="category_property"/>
+         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+
+    </record>
+    <!-- Group Property Manager -->
+    <record id="group_property_manager" model="res.groups">
+        <field name="name">Property Manager</field>
+        <field name="implied_ids" eval="[(4, ref('group_agent'))]"/>
+        <field name="category_id" ref="category_property"/>
     </record>
 
-    <!-- Group User -->
-    <record id="group_user" model="res.groups">
-        <field name="name">User</field>
-        <field name="category_id" ref="category_real_estate"/>
+    <!-- Record Rules Property User -->
+    <record id="property_user_rule" model="ir.rule">
+        <field name="name">User Own Property</field>
+        <field name="model_id" ref="model_property"/>
+        <field name="domain_force">[('agent_id','=',user.id)]</field>
+        <field name="groups" eval="[(4,ref('group_agent'))]"/>
     </record>
+    <!-- Record Rules Property Manager -->
+    <record id="property_Manager_rule" model="ir.rule">
+        <field name="name">Manager All Property</field>
+        <field name="model_id" ref="model_property"/>
+        <field name="domain_force">[]</field>
+        <field name="groups" eval="[(4,ref('group_property_manager'))]"/>
+    </record>
+
+    <!-- ******************************************************************************************* -->
+    <!-- Real Estate Tenant Category -->
+    <record id="category_tenant" model="ir.module.category">
+        <field name="name">Real Estate Tenant</field>
+    </record>
+
+    <!-- Group Tenant user -->
+    <record id="group_tenant" model="res.groups">
+        <field name="name">Tenant</field>
+        <field name="category_id" ref="category_tenant"/>
+
+    </record>
+    <!-- Group Tenant Manager -->
+     <record id="group_tenant_manager" model="res.groups">
+        <field name="name">Tenant Manager</field>
+         <field name="implied_ids" eval="[(4, ref('group_tenant'))]"/>
+         <field name="category_id" ref="category_tenant"/>
+
+    </record>
+
+    <!-- ******************************************************************************************* -->
+
+    <!-- Real Estate Lease Category -->
+    <record id="category_lease" model="ir.module.category">
+        <field name="name">Real Estate Leases </field>
+    </record>
+
+     <!-- Group Lease user -->
+    <record id="group_lease" model="res.groups">
+        <field name="name">Lease User</field>
+        <field name="category_id" ref="category_lease"/>
+
+    </record>
+    <!-- Group Lease Manager -->
+    <record id="group_lease_manager" model="res.groups">
+         <field name="name">Lease Manager</field>
+         <field name="implied_ids" eval="[(4, ref('group_lease'))]"/>
+         <field name="category_id" ref="category_lease"/>
+    </record>
+    <!-- Record Rules Lease User -->
+    <record id="lease_user_rule" model="ir.rule">
+        <field name="name">User Own Lease</field>
+        <field name="model_id" ref="model_lease"/>
+        <field name="domain_force">[('created_by','=',user.id)]</field>
+        <field name="groups" eval="[(4,ref('group_lease'))]"/>
+    </record>
+    <!-- Record Rules Lease Manager -->
+    <record id="lease_manager_rule" model="ir.rule">
+        <field name="name">Manager All Lease</field>
+        <field name="model_id" ref="model_lease"/>
+        <field name="domain_force">[]</field>
+        <field name="groups" eval="[(4,ref('group_lease_manager'))]"/>
+    </record>
+
 
 </odoo>

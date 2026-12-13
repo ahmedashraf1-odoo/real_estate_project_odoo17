@@ -1,5 +1,5 @@
-from odoo import fields,models
-from odoo.exceptions import ValidationError
+from odoo import fields,models,api
+from odoo.exceptions import ValidationError, AccessError
 
 class Tenant(models.Model):
     _name = 'tenant'
@@ -7,12 +7,12 @@ class Tenant(models.Model):
     _inherit=['mail.thread','mail.activity.mixin']
 
 
-    name=fields.Char(string=' Tenant Name',index=True)
-    email=fields.Char(string=' Tenant Email',index=True)
+    name=fields.Char(string=' Tenant Name',index=True,tracking=1)
+    email=fields.Char(string=' Tenant Email',index=True,tracking=1)
     phone=fields.Char(string=' Phone Number')
     mobile=fields.Char(string=' Mobile Number')
     city=fields.Char(string=' City')
-    date_joined=fields.Date(string=' Date Joined')
+    date_joined=fields.Date(string=' Date Joined',tracking=1)
     date_of_birth=fields.Date(string=' Date Of Birth')
     age=fields.Integer(string=' Age')
     notes=fields.Text(string=' Notes')
@@ -23,15 +23,44 @@ class Tenant(models.Model):
         ('commercial', 'Commercial'),
     ], string='Property Type', required=True)
     active = fields.Boolean(string=' Active', default=True)
+
+    'Relationship between Tenant and Lease'
+    lease_ids=fields.One2many('lease','tenant_id',string='Leases')
+
+    # region _compute_paid_amount
+    paid_amount=fields.Float(string=' Paid Amount',compute='_compute_paid_amount')
+
+    @api.depends('lease_ids.state','lease_ids.monthly_rent')
+    def _compute_paid_amount(self):
+        for rec in self:
+                active_leases = rec.lease_ids.filtered(lambda lease: lease.state == 'active')
+                rec.paid_amount=sum(active_leases.mapped('monthly_rent'))
+
+    # endregion
+
+    # region Onchange (Property_Type)
+    @api.onchange('property_type')
+    def _onchange_property_type(self):
+        for rec in self:
+            if rec.property_type:
+                rec.notes=f"Property Type Is : {rec.property_type}"
+            else:
+                rec.notes=" Can Not Find Property Type"
+    # endregion
+
+    # region Get Tenant
     def get_tenant_name(self):
+        if not self.env.user.has_group('real_estate_project.group_tenant_manager'):
+            raise AccessError("Only Property Managers can mark properties as available.")
         for rec in self:
             if rec.active:
                 rec.write({'notes': "Is Active"})
             else:
                 rec.write({'notes': rec.name})
+    # endregion
 
-
-    "Override create "
+    # region Override Create
+    @api.model
     def create(self,vals):
         if vals.get('date_of_birth'):
             vals['age'] = fields.Date.today().year - fields.Date.to_date(vals['date_of_birth']).year
@@ -40,17 +69,24 @@ class Tenant(models.Model):
 
         return super(Tenant, self).create(vals)
 
-    "override write "
+    # endregion
+
+    # region Override Write
     def write(self,vals):
         if vals.get('date_of_birth'):
             vals['age'] = fields.Date.today().year - fields.Date.to_date(vals['date_of_birth']).year
+        # if not vals.get('email'):
+        #     raise  ValidationError('Email Is Required')
         return super(Tenant, self).write(vals)
+    # endregion
 
-    "Override copy "
+    # region Override Copy
     def copy(self,default=None):
         default = dict(default or {})
         if self.property_type=='villa':
             raise  ValidationError('You cannot copy Villa')
         else:
-            default['notes']="Not Villa"
+            default['notes']=self.property_type
         return super().copy(default)
+
+    # endregion

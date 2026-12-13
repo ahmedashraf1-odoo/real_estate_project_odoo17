@@ -14,6 +14,7 @@ class Lease(models.Model):
         copy=False,
 
     )
+    "Relationship between Lease and Property"
     property_id = fields.Many2one(
         'property',
         tracking=1,
@@ -22,6 +23,7 @@ class Lease(models.Model):
         ondelete='cascade',  # If property deleted, delete lease too
         index=True
     )
+    "Relationship between Lease and Tenant"
     tenant_id = fields.Many2one(
         'tenant',
         string='Tenant',
@@ -43,33 +45,81 @@ class Lease(models.Model):
     end_date = fields.Date(string='End Date', required=True,tracking=1)
     monthly_rent = fields.Float(string='Monthly Rent')
     deposit_paid = fields.Float(string='Deposit Paid')
+    created_by=fields.Many2one('res.users', string='Created By')
     notes=fields.Text(string=' Notes',tracking=1)
 
+    # region _compute_Duration(Months)
+    duration=fields.Integer(string='Duration(Months)',compute='_compute_duration',store=True)
+
+    @api.depends('start_date', 'end_date')
+    def _compute_duration(self):
+        for rec in self:
+            if rec.start_date and rec.end_date:
+                rec.duration = (rec.end_date - rec.start_date).days//30
+            else:
+                rec.duration = 0
+
+    # endregion
+
+    # region _compute_active
+    is_active=fields.Boolean(string='Is Active',tracking=1,compute='_compute_active')
+
+    @api.depends('start_date', 'end_date','state')
+    def _compute_active(self):
+        today = fields.Date.today()
+        for rec in self:
+            if rec.state=='active'and rec.start_date and rec.end_date:
+                rec.is_active = rec.start_date <= rec.end_date and rec.start_date <= today
+            else:
+                rec.is_active = False
+
+    # endregion
+
+    # region _onchange_monthly_rent
+    @api.onchange('monthly_rent')
+    def _onchange_monthly_rent(self):
+            if self.monthly_rent and not self.deposit_paid:
+                self.deposit_paid = self.monthly_rent
+
+    # endregion
+
+    # region _check_dates (@api.constrains)
     @api.constrains('start_date', 'end_date')
     def _check_dates(self):
         for rec in self:
             if rec.start_date and rec.end_date and rec.start_date > rec.end_date:
                 raise ValidationError("End Date must be greater than Start Date")
 
+    # endregion
+
+    # region mark_as_draft
     def mark_as_draft(self):
         for rec in self:
             rec.write({'state':'draft'})
 
+    # endregion
+
+    # region mark_as_active
     def mark_as_active(self):
         for rec in self:
             rec.write({'state':'active'})
 
+    # endregion
+
+    # region mark_as_at_risk
     def mark_as_at_risk(self):
         for rec in self:
             rec.write({'state':'at_risk'})
 
+    # endregion
+
+    # region get_tenant_name
     def get_tenant_name(self):
         for rec in self:
             rec.write({'notes': rec.tenant_id.name})
+    # endregion
 
-
-
-    """Override create to generate lease reference"""
+    # region Override Create
     @api.model
     def create(self, vals):
         vals['name'] = self.env['ir.sequence'].next_by_code('lease.sequence')
@@ -79,10 +129,15 @@ class Lease(models.Model):
 
         # if vals.get('monthly_rent', 0.0) <= 0:
         #     raise ValidationError("Monthly Rent must be greater than zero")
+        if self.env.user.has_group('real_estate_project.group_tenant_manager'):
+            vals['deposit_paid'] = vals.get('monthly_rent', 0.0) * 0.2
+        elif self.env.user.has_group('real_estate_project.group_tenant'):
+            vals['deposit_paid'] = vals.get('monthly_rent', 0.0) * 0.1
 
-        vals['deposit_paid'] = vals.get('monthly_rent', 0.0) * 0.1
         vals['notes'] = (
             f"The Tenant Name : {self.env['tenant'].browse(vals.get('tenant_id')).name} And "
             f" The Property Name : {self.env['property'].browse(vals.get('property_id')).name}"
         )
         return super(Lease, self).create(vals)
+
+    # endregion

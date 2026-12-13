@@ -12,6 +12,7 @@
                 <field name="end_date"/>
                 <field name="monthly_rent"/>
                 <field name="deposit_paid"/>
+                <field name="duration"/>
             </tree>
         </field>
     </record>
@@ -25,7 +26,7 @@
                 <header>
                     <button name="mark_as_draft" string="Draft" type="object" invisible="state == 'draft'"  class="oe_highlight"/>
                     <button name="mark_as_active" string="Active" type="object" invisible="state == 'active'"  class="oe_highlight"/>
-                    <button name="mark_as_at_risk" string="At Risk" type="object" invisible="state == 'at_risk'"  class="oe_highlight"/>
+                    <button name="mark_as_at_risk" string="At Risk" type="object" invisible="state == 'at_risk'"  groups="real_estate_project.group_property_manager" class="oe_highlight"/>
                     <button name="get_tenant_name" string="Get Tenant Name" type="object"   class="oe_highlight"/>
                     <field name="state" widget="statusbar"/>
                 </header>
@@ -40,13 +41,16 @@
                         <group string="Lease Info">
                             <field name="property_id"/>
                             <field name="tenant_id"/>
-                            <field name="monthly_rent" readonly='True'/>
+                            <field name="monthly_rent" />
                             <field name="deposit_paid" readonly='True'/>
+                            <field name="created_by"/>
                         </group>
 
                         <group string="Lease Duration">
                             <field name="start_date" readonly="1"/>
                             <field name="end_date"/>
+                            <field name="duration"/>
+                            <field name="is_active"/>
                         </group>
                     </group>
                     <notebook>
@@ -127,5 +131,6 @@
         name="Leases"
         parent="lease_menu"
         action="lease_action"
+        groups="group_lease"
     />
 </odoo>

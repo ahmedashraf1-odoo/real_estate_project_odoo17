@@ -11,6 +11,7 @@
                 <field name="mobile"/>
                 <field name="city"/>
                 <field name="property_type"/>
+                <field name="paid_amount" />
                 <field name="date_joined"/>
                 <field name="date_of_birth"/>
                 <field name="notes"/>
@@ -39,16 +40,18 @@
 
                     <group >
                         <group >
-                            <field name="email" required='1'/>
+                            <field name="email" required="1" />
                             <field name="phone"/>
                             <field name="mobile"/>
                             <field name="city"/>
+                            <field name="age" readonly="1"/>
+
                         </group>
                         <group >
                             <field name="property_type"/>
                             <field name="date_joined" readonly="1"/>
                             <field name="date_of_birth" required="1"/>
-                            <field name="age" readonly="1"/>
+                            <field name="paid_amount" />
                             <field name="active"/>
                         </group>
                     </group>
@@ -56,6 +59,17 @@
                         <page string="Notes">
                             <field name="notes"/>
                         </page>
+                       <page string="Lease Details" >
+                           <field name="lease_ids" readonly="1" no_open="1">
+                               <tree create="false" edit="0" delete="false">
+                                   <field name="name"/>
+                                   <field name="property_id"/>
+                                   <field name="start_date"/>
+                                   <field name="end_date"/>
+                                   <field name="monthly_rent"/>
+                               </tree>
+                           </field>
+                       </page>
                     </notebook>
                 </sheet>
                 <!-- Chatter  -->
