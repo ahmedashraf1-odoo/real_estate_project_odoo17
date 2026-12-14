@@ -32,6 +32,9 @@ class Lease(models.Model):
         ondelete='cascade',
         index=True
     )
+    maintenance_request_ids = fields.One2many(
+        'maintenance.request',
+        'lease_id')
     state = fields.Selection([
         ('draft', 'Draft'),
         ('active', 'Active'),

@@ -72,23 +72,54 @@ class Property(models.Model):
 
     # endregion
 
+    # region Lease Count
     lease_count = fields.Integer( string="Lease Count",compute="_compute_lease_count")
-
+    @api.depends('lease_ids')
     def _compute_lease_count(self):
         for rec in self:
             rec.lease_count = len(rec.lease_ids)
 
-    def action_view_leases(self):
-        self.ensure_one()
+    # endregion
 
-        return {
-            'type': 'ir.actions.act_window',
-            'name': 'Leases',
-            'res_model': 'lease',
-            'view_mode': 'tree,form',
-            'domain': [('property_id', '=', self.id)],
-            'context': {
-                'default_property_id': self.id
-            }
-        }
+    # region Action View Leases By Smart Button
+    # def action_view_leases(self):
+    #     self.ensure_one()
+    #
+    #     return {
+    #         'type': 'ir.actions.act_window',
+    #         'name': 'Leases',
+    #         'res_model': 'lease',
+    #         'view_mode': 'tree,form',
+    #         'domain': [('property_id', '=', self.id)],
+    #         'context': {'default_property_id': self.id}
+    #     }
+    def action_view_leases(self):
+            self.ensure_one()
+
+            leases = self.env['lease'].search([
+                ('property_id', '=', self.id)
+            ])
+
+            result = self.env['ir.actions.act_window']._for_xml_id(
+                'real_estate_project.lease_action'
+            )
+
+            if len(leases) > 1:
+                result['domain'] = [('id', 'in', leases.ids)]
+
+            elif len(leases) == 1:
+                result['views'] = [
+                    (self.env.ref(
+                        'real_estate_project.lease_view_form'
+                    ).id, 'form')
+                ]
+                result['res_id'] = leases.id
+
+            else:
+                result = {'type': 'ir.actions.act_window_close'}
+
+            return result
+
+
+    # endregion
 

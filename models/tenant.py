@@ -90,3 +90,26 @@ class Tenant(models.Model):
         return super().copy(default)
 
     # endregion
+
+    # region Lease Count
+    lease_count = fields.Integer( string="Lease Count",compute="_compute_lease_count")
+    @api.depends('lease_ids')
+    def _compute_lease_count(self):
+        for rec in self:
+            rec.lease_count = len(rec.lease_ids)
+
+    # endregion
+
+    # region Action View Leases
+    def action_view_leases(self):
+        """بتخليني اتاكد ان الميثود شغالة على ريكورد واحد بس"""
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Leases',
+            'res_model': 'lease',
+            'view_mode': 'tree,form',
+            'domain': [('tenant_id', '=', self.id)],
+            'context': {'default_tenant_id': self.id}
+        }
+    # endregion

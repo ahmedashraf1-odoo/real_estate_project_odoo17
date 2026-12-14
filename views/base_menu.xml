@@ -17,10 +17,29 @@
         name="Tenants"
         parent="real_estate_root_menu"
     />
-     Leases_Menu
+     <!-- Leases_Menu -->
     <menuitem
         id="lease_menu"
         name="Leases"
+        parent="real_estate_root_menu"
+    />
+
+    <!-- Payments_Menu -->
+    <menuitem
+        id="payment_menu"
+        name="Payments"
+        parent="real_estate_root_menu"
+    />
+    <!-- Payment Methods_Menu -->
+    <menuitem
+        id="payment_methods_menu"
+        name="Payment Methods"
+        parent="real_estate_root_menu"
+    />
+        <!-- Maintenance_Menu -->
+    <menuitem
+        id="maintenance_menu"
+        name="Maintenance Requests"
         parent="real_estate_root_menu"
     />
 

@@ -15,6 +15,9 @@
         'views/crm_lead_custom.xml',
         'views/lease_view.xml',
         'data/lease_sequence.xml',
+        'views/payment_view.xml',
+        'views/payment_method_view.xml',
+        'views/maintenance_request_view.xml',
         'views/contact_custom_view.xml'
         # 'reports/property_report.xml'
 
