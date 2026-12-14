@@ -13,6 +13,7 @@
         'views/property_view.xml',
         'views/tenant_view.xml',
         'views/crm_lead_custom.xml',
+        'wizards/views/maintenance_request_wizard_view.xml',
         'views/lease_view.xml',
         'data/lease_sequence.xml',
         'views/payment_view.xml',

@@ -29,6 +29,7 @@
                     <button name="mark_as_at_risk" string="At Risk" type="object" invisible="state == 'at_risk'"  groups="real_estate_project.group_property_manager" class="oe_highlight"/>
                     <button name="get_tenant_name" string="Get Tenant Name" type="object"   class="oe_highlight"/>
                     <field name="state" widget="statusbar"/>
+                    <button name="%(real_estate_project.action_maintenance_request_wizard)d" string="Maintenance Request" type="action" class="oe_highlight" context="{'default_lease_id': active_id}" invisible="state != 'active'"/>
                 </header>
                 <sheet>
                     <div class="oe_title">
@@ -56,6 +57,16 @@
                     <notebook>
                         <page string="Notes">
                             <field name="notes"/>
+                        </page>
+                        <page string="Payments">
+                            <field name="payment_ids" readonly="1" no_open="1">
+                                <tree create="false" edit="0" delete="false">
+                                    <field name="payment_date"/>
+                                    <field name="due_date"/>
+                                    <field name="amount"/>
+                                    <field name="payment_method_id"/>
+                                </tree>
+                            </field>
                         </page>
                     </notebook>
                 </sheet>

@@ -32,6 +32,7 @@ class Lease(models.Model):
         ondelete='cascade',
         index=True
     )
+    payment_ids = fields.One2many('lease.payment', 'lease_id', string='Payments', readonly=True)
     maintenance_request_ids = fields.One2many(
         'maintenance.request',
         'lease_id')
