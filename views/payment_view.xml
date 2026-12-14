@@ -1,0 +1,63 @@
+<odoo>
+    <!-- Payment Tree View -->
+    <record id="view_payment_tree" model="ir.ui.view">
+        <field name="name">payment methods tree</field>
+        <field name="model">lease.payment</field>
+        <field name="arch" type="xml">
+            <tree class="header_custom" string="Payment Methods">
+                <field name="name"/>
+                <field name="lease_id"/>
+                <field name="due_date"/>
+                <field name="amount"/>
+                <field name="payment_date"/>
+                <field name="payment_method_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Payment Form View -->
+    <record id="view_payment_form" model="ir.ui.view">
+        <field name="name">payment methods form</field>
+        <field name="model">lease.payment</field>
+        <field name="arch" type="xml">
+            <form string="Payment Method">
+                <sheet>
+                    <group>
+                        <group string="Payment Details">
+                            <field name="name"/>
+                            <field name="lease_id"/>
+                            <field name="due_date"/>
+                            <field name="amount"/>
+                            <field name="payment_date"/>
+                        </group>
+                        <group string="Payment Method">
+                            <field name="payment_method_id"/>
+                        </group >
+                    </group>
+
+                </sheet>
+                <!-- Chatter  -->
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="activity_ids" />
+                    <field name="message_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- action_payment -->
+    <record id="action_payment" model="ir.actions.act_window">
+        <field name="name">Payments</field>
+        <field name="res_model">lease.payment</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- payment_menu_item -->
+    <menuitem
+            id="payment_menu_item"
+            name="Payments"
+            parent="payment_menu"
+            action="action_payment"
+    />
+</odoo>
