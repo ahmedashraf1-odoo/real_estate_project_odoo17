@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Tenant Listing Page -->
+    <template id="tenant_listing_page" name="Tenant Listings">
+        <t t-call="website.layout">
+
+            <t t-set="head_title">Tenants</t>
+
+            <div id="wrap" class="oe_structure">
+                <div class="container mt-5">
+
+                    <h1 class="text-center mb-4">Our Tenants</h1>
+
+                    <!-- Search Filters -->
+                    <div class="card mb-4 shadow-sm">
+                        <div class="card-body">
+
+                            <form method="get" action="/tenant" class="row g-3">
+
+                                <!-- Tenant Name -->
+                                <div class="col-md-3">
+                                    <label>Tenant Name</label>
+                                    <input type="text"
+                                           name="name"
+                                           class="form-control"
+                                           placeholder="Search by name"
+                                           t-att-value="search_filters.get('name', '')"/>
+                                </div>
+
+                                <!-- City -->
+                                <div class="col-md-3">
+                                    <label>City</label>
+                                    <input type="text"
+                                           name="city"
+                                           class="form-control"
+                                           placeholder="Search by city"
+                                           t-att-value="search_filters.get('city', '')"/>
+                                </div>
+
+                                <!-- Property Type -->
+                                <div class="col-md-3">
+                                    <label>Property Type</label>
+
+                                    <select name="property_type"
+                                            class="form-select">
+
+                                        <option value="">All Types</option>
+
+                                        <t t-foreach="property_types" t-as="ptype">
+
+                                            <option t-att-value="ptype['id']"
+                                                    t-att-selected="'selected' if search_filters.get('property_type') == ptype['id'] else None">
+
+                                                <t t-out="ptype['name']"/>
+
+                                            </option>
+
+                                        </t>
+
+                                    </select>
+                                </div>
+
+                                <!-- Buttons -->
+                                <div class="col-md-3 d-flex align-items-end">
+
+                                    <button type="submit"
+                                            class="btn btn-primary me-2">
+
+                                        <i class="fa fa-search"/>
+                                        Search
+
+                                    </button>
+
+                                    <a href="/tenant"
+                                       class="btn btn-secondary">
+
+                                        Clear
+
+                                    </a>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                    <!-- Tenant Cards -->
+                    <div class="row">
+
+                        <t t-if="not tenants">
+
+                            <div class="col-12 text-center">
+
+                                <div class="alert alert-info">
+                                    No tenants found.
+                                </div>
+
+                            </div>
+
+                        </t>
+
+                        <t t-foreach="tenants" t-as="tenant">
+
+                            <div class="col-md-4 mb-4">
+
+                                <div class="card h-100 shadow-sm">
+
+                                    <div class="card-body">
+
+                                        <!-- Tenant Name -->
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+
+                                            <h5 class="card-title mb-0"
+                                                t-out="tenant.name"/>
+
+                                            <span t-if="tenant.active"
+                                                  class="badge bg-success">
+                                                Active
+                                            </span>
+
+                                            <span t-else=""
+                                                  class="badge bg-secondary">
+                                                Archived
+                                            </span>
+
+                                        </div>
+
+                                        <hr/>
+
+                                        <!-- Tenant Information -->
+                                        <p class="card-text">
+
+                                            <strong>
+                                                <i class="fa fa-envelope"/>
+                                                Email:
+                                            </strong>
+
+                                            <t t-out="tenant.email or 'N/A'"/>
+
+                                            <br/>
+
+                                            <strong>
+                                                <i class="fa fa-phone"/>
+                                                Phone:
+                                            </strong>
+
+                                            <t t-out="tenant.phone or 'N/A'"/>
+
+                                            <br/>
+
+                                            <strong>
+                                                <i class="fa fa-map-marker"/>
+                                                City:
+                                            </strong>
+
+                                            <t t-out="tenant.city or 'N/A'"/>
+
+                                            <br/>
+
+                                            <strong>
+                                                <i class="fa fa-home"/>
+                                                Property Type:
+                                            </strong>
+
+                                            <t t-out="type_labels.get(tenant.property_type, 'N/A')"/>
+
+                                            <br/>
+
+                                            <strong>
+                                                <i class="fa fa-calendar"/>
+                                                Joined:
+                                            </strong>
+
+                                            <span t-field="tenant.date_joined"
+                                                  t-options='{"widget": "date"}'/>
+
+                                        </p>
+
+                                        <hr/>
+
+                                        <!-- Lease Information -->
+                                        <div class="d-flex justify-content-between">
+
+                                            <span>
+                                                <strong>Leases:</strong>
+                                            </span>
+
+                                            <span class="badge bg-primary">
+                                                <t t-out="tenant.lease_count"/>
+                                            </span>
+
+                                        </div>
+
+                                        <div class="d-flex justify-content-between mt-2">
+
+                                            <strong>Paid Amount:</strong>
+
+                                            <span class="text-success fw-bold">
+                                                $<t t-out="'{:,.2f}'.format(tenant.paid_amount)"/>
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Card Footer -->
+                                    <div class="card-footer bg-white">
+
+                                        <a t-attf-href="/tenant/#{tenant.id}"
+                                           class="btn btn-primary w-100">
+
+                                            View Details
+                                            <i class="fa fa-arrow-right"/>
+
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </t>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </t>
+    </template>
+
+
+    <!-- Tenant Detail Page -->
+    <template id="tenant_detail_page" name="Tenant Details">
+
+        <t t-call="website.layout">
+
+            <t t-set="head_title" t-value="tenant.name"/>
+
+            <div id="wrap" class="oe_structure">
+
+                <div class="container mt-5">
+
+                    <!-- Back Button -->
+                    <a href="/tenant"
+                       class="btn btn-link mb-3">
+
+                        <i class="fa fa-arrow-left"/>
+                        Back to Tenants
+
+                    </a>
+
+                    <div class="row">
+
+                        <!-- Main Information -->
+                        <div class="col-lg-8">
+
+                            <div class="card shadow-sm mb-4">
+
+                                <div class="card-body">
+
+                                    <h1 t-out="tenant.name"/>
+
+                                    <hr/>
+
+                                    <h4 class="mb-4">
+                                        Personal Information
+                                    </h4>
+
+                                    <div class="row">
+
+                                        <div class="col-md-6">
+
+                                            <p>
+                                                <strong>Email:</strong>
+                                                <t t-out="tenant.email or 'N/A'"/>
+                                            </p>
+
+                                            <p>
+                                                <strong>Phone:</strong>
+                                                <t t-out="tenant.phone or 'N/A'"/>
+                                            </p>
+
+                                            <p>
+                                                <strong>Mobile:</strong>
+                                                <t t-out="tenant.mobile or 'N/A'"/>
+                                            </p>
+
+                                            <p>
+                                                <strong>City:</strong>
+                                                <t t-out="tenant.city or 'N/A'"/>
+                                            </p>
+
+                                        </div>
+
+                                        <div class="col-md-6">
+
+                                            <p>
+                                                <strong>Property Type:</strong>
+
+                                                <t t-out="type_labels.get(tenant.property_type, 'N/A')"/>
+
+                                            </p>
+
+                                            <p>
+                                                <strong>Date Of Birth:</strong>
+
+                                                <span t-field="tenant.date_of_birth"
+                                                      t-options='{"widget": "date"}'/>
+
+                                            </p>
+
+                                            <p>
+                                                <strong>Age:</strong>
+                                                <t t-out="tenant.age"/>
+                                            </p>
+
+                                            <p>
+                                                <strong>Date Joined:</strong>
+
+                                                <span t-field="tenant.date_joined"
+                                                      t-options='{"widget": "date"}'/>
+
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                    <hr/>
+
+                                    <h4>Notes</h4>
+
+                                    <p t-if="tenant.notes"
+                                       t-field="tenant.notes"/>
+
+                                    <p t-else=""
+                                       class="text-muted">
+                                        No notes available.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Tenant Summary -->
+                        <div class="col-lg-4">
+
+                            <div class="card shadow-sm mb-4">
+
+                                <div class="card-body text-center">
+
+                                    <i class="fa fa-user-circle fa-4x text-primary mb-3"/>
+
+                                    <h4 t-out="tenant.name"/>
+
+                                    <span t-if="tenant.active"
+                                          class="badge bg-success">
+                                        Active Tenant
+                                    </span>
+
+                                    <span t-else=""
+                                          class="badge bg-secondary">
+                                        Archived Tenant
+                                    </span>
+
+                                    <hr/>
+
+                                    <h3 class="text-primary">
+                                        <t t-out="tenant.lease_count"/>
+                                    </h3>
+
+                                    <p>Total Leases</p>
+
+                                    <hr/>
+
+                                    <h3 class="text-success">
+                                        $<t t-out="'{:,.2f}'.format(tenant.paid_amount)"/>
+                                    </h3>
+
+                                    <p>Paid Amount</p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </t>
+
+    </template>
+
+</odoo>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
