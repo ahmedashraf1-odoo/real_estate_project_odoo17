@@ -7,3 +7,4 @@ class PaymentMethods(models.Model):
 
 
     name = fields.Char(string='Payment Method', required=True, index=True)
+

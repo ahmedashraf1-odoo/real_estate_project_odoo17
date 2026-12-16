@@ -7,9 +7,15 @@ class LeasePayment(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'due_date desc, id desc'
 
-    name = fields.Char(string='Payment Reference', required=True, readonly=True, default='New')
+    name = fields.Char(string='Payment Reference', readonly=True, copy=False, tracking=True)
     lease_id = fields.Many2one('lease',domain="[('state','=','active')]", string='Lease', required=True,tracking=True , ondelete='cascade')
     due_date = fields.Date(string='Due Date', required=True, tracking=True)
     amount = fields.Float(string='Amount Due', required=True, tracking=True)
     payment_date = fields.Date(string='Payment Date', tracking=True)
     payment_method_id = fields.Many2one('payment.methods', string='Payment Method',)
+
+    @api.model
+    def create(self, vals):
+        vals['name'] = self.env['ir.sequence'].next_by_code('payment.sequence')
+
+        return super(LeasePayment, self).create(vals)

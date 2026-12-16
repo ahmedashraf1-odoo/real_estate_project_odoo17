@@ -50,6 +50,7 @@ class Lease(models.Model):
     monthly_rent = fields.Float(string='Monthly Rent')
     deposit_paid = fields.Float(string='Deposit Paid')
     created_by=fields.Many2one('res.users', string='Created By')
+
     notes=fields.Text(string=' Notes',tracking=1)
 
     # region _compute_Duration(Months)
@@ -62,6 +63,15 @@ class Lease(models.Model):
                 rec.duration = (rec.end_date - rec.start_date).days//30
             else:
                 rec.duration = 0
+
+    # endregion
+
+    # region _compute_total_payment
+    total_payment = fields.Float(string='Total Payment', compute='_compute_total_payment', store=True)
+    @api.depends('payment_ids.amount','payment_ids')
+    def _compute_total_payment(self):
+        for rec in self:
+            rec.total_payment = sum(rec.payment_ids.mapped('amount'))
 
     # endregion
 

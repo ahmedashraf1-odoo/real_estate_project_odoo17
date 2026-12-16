@@ -9,7 +9,7 @@ class MaintenanceRequest(models.Model):
     _description = 'Maintenance Request'
     _inherit = ['mail.thread', 'mail.activity.mixin']
 
-    name = fields.Char(string='Maintenance Request Name',default='Maintenance Name', required=True, tracking=True)
+    name = fields.Char(string='Maintenance Request Name',  tracking=True)
     property_id = fields.Many2one(related='lease_id.property_id', store=True)
     lease_id = fields.Many2one( 'lease', domain="[('state','=','active')]", string='Lease', required=True,tracking=True)
     tenant_id = fields.Many2one(related='lease_id.tenant_id', store=True)
@@ -59,6 +59,7 @@ class MaintenanceRequest(models.Model):
     #        raise UserError("Scheduled date cannot be in the past")
     @api.model
     def create(self, vals):
+        vals['name'] = self.env['ir.sequence'].next_by_code('maintenance.request.sequence')
         today = date.today()
         if vals.get('scheduled_date'):
             vals['scheduled_date'] = fields.Date.to_date(vals['scheduled_date'])

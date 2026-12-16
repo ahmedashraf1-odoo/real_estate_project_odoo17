@@ -10,8 +10,13 @@ class Property(models.Model):
     name = fields.Char(string='Property Name', required=True, index=True)
     description = fields.Text(string='Description')
     price = fields.Float(string='Monthly Rent', required=True)
-
+    image_1920 = fields.Image(string="Property Image", max_width=1920, max_height=1920)
     bedrooms = fields.Integer(string='Bedrooms', required=True)
+    bathrooms = fields.Integer(string='Bathrooms', required=True)
+    created_date = fields.Date(string='Created Date', default=fields.Date.today, readonly=True)
+    available_from = fields.Date(string='Available From')
+    deposit_required = fields.Float(string='Security Deposit')
+
     available = fields.Boolean(string='Available', default=True, index=True,readonly=True)
 
     square_feet = fields.Float(string='Square Feet')
@@ -108,11 +113,7 @@ class Property(models.Model):
                 result['domain'] = [('id', 'in', leases.ids)]
 
             elif len(leases) == 1:
-                result['views'] = [
-                    (self.env.ref(
-                        'real_estate_project.lease_view_form'
-                    ).id, 'form')
-                ]
+                result['views'] = [(self.env.ref('real_estate_project.lease_view_form').id, 'form')]
                 result['res_id'] = leases.id
 
             else:
