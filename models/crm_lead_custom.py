@@ -38,7 +38,7 @@ class CustomLead(models.Model):
         return tenant
 
     def write(self, vals):
-        if vals.get('expected_revenue') >= 5000:
+        if vals.get('expected_revenue') and vals['expected_revenue'] >= 5000:
             vals['description'] = f"Expected Revenue: {vals['expected_revenue']}"
         else:
             raise UserError("Expected Revenue must be greater than 5000")
