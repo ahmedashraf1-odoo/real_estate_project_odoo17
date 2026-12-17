@@ -23,7 +23,7 @@ class Tenant(models.Model):
         ('commercial', 'Commercial'),
     ], string='Property Type', required=True)
     active = fields.Boolean(string=' Active', default=True)
-
+    user_id = fields.Many2one('res.users', string='Related User', index=True)
     'Relationship between Tenant and Lease'
     lease_ids=fields.One2many('lease','tenant_id',string='Leases')
 

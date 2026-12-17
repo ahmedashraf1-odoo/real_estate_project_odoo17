@@ -12,6 +12,7 @@
                 <field name="city"/>
                 <field name="property_type"/>
                 <field name="paid_amount" />
+                <field name="user_id" />
                 <field name="date_joined"/>
                 <field name="date_of_birth"/>
                 <field name="notes"/>
@@ -59,6 +60,7 @@
 
                         </group>
                         <group >
+                            <field name="user_id"/>
                             <field name="property_type"/>
                             <field name="date_joined" readonly="1"/>
                             <field name="date_of_birth" required="1"/>

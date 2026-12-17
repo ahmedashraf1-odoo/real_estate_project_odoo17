@@ -1,0 +1,267 @@
+
+<odoo>
+
+    <!-- My Payments Page -->
+    <template id="portal_my_payments" name="Tenant Portal - My payments">
+
+        <t t-call="portal.portal_layout">
+
+            <div class="container py-5">
+
+                <!-- Page Header -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1 class="fw-bold mb-2">My Payments</h1>
+                        <p class="text-muted mb-0">
+                            Track your rental payments and payment history.
+                        </p>
+                    </div>
+
+                    <div class="mt-3 mt-md-0">
+                        <span class="badge rounded-pill bg-primary px-3 py-2">
+                            <i class="fa fa-credit-card me-1"/>
+                            Payment Management
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Breadcrumb -->
+                <nav aria-label="breadcrumb" class="mb-4">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="/my/home">My Account</a>
+                        </li>
+                        <li class="breadcrumb-item active">
+                            My Payments
+                        </li>
+                    </ol>
+                </nav>
+
+                <!-- Tenant Information -->
+                <t t-if="tenant">
+                    <div class="card border-0 shadow-sm rounded-3 mb-4">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center">
+                                <div class="rounded-circle bg-light p-3 me-3">
+                                    <i class="fa fa-user fa-2x text-primary"/>
+                                </div>
+
+                                <div>
+                                    <small class="text-muted">Welcome back</small>
+                                    <h5 class="fw-bold mb-0">
+                                        <t t-esc="tenant.name"/>
+                                    </h5>
+                                    <small class="text-muted">
+                                        Here is your payment overview.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+
+                <t t-else="">
+                    <div class="alert alert-warning rounded-3 shadow-sm">
+                        <i class="fa fa-exclamation-triangle me-2"/>
+                        No tenant record is linked to your user account.
+                        Please contact your property manager to enable portal payments access.
+                    </div>
+                </t>
+
+                <!-- Payments List -->
+                <t t-if="payments">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="fw-bold mb-0">Payment History</h4>
+
+                        <span class="badge bg-light text-dark border px-3 py-2">
+                            <t t-esc="len(payments)"/> Payments
+                        </span>
+                    </div>
+
+                    <div class="row g-4">
+
+                        <t t-foreach="payments" t-as="payment">
+
+                            <div class="col-lg-6 col-md-12">
+
+                                <div class="card h-100 border-0 shadow-sm rounded-3">
+
+                                    <!-- Card Header -->
+                                    <div class="card-header bg-white border-bottom p-3">
+                                        <div class="d-flex justify-content-between align-items-center">
+
+                                            <h5 class="fw-bold mb-0">
+                                                <i class="fa fa-file-text-o text-primary me-2"/>
+                                                <t t-esc="payment.name or 'Payment'"/>
+                                            </h5>
+
+                                            <span t-att-class="'badge rounded-pill px-3 py-2 ' + (
+                                                'bg-success' if payment.payment_date
+                                                else 'bg-warning text-dark'
+                                            )">
+                                                <t t-if="payment.payment_date">
+                                                    Paid
+                                                </t>
+                                                <t t-else="">
+                                                    Pending
+                                                </t>
+                                            </span>
+
+                                        </div>
+                                    </div>
+
+                                    <!-- Card Body -->
+                                    <div class="card-body p-4">
+
+                                        <!-- Amount -->
+                                        <div class="bg-light rounded-3 p-3 mb-3">
+                                            <small class="text-muted d-block mb-1">
+                                                Payment Amount
+                                            </small>
+
+                                            <h3 class="fw-bold text-primary mb-0">
+                                                <t t-esc="payment.amount"/>
+                                            </h3>
+                                        </div>
+
+                                        <!-- Related Lease -->
+                                        <div class="border rounded-3 p-3 mb-4">
+                                            <small class="text-muted d-block mb-2">
+                                                <i class="fa fa-file-text-o text-primary me-1"/>
+                                                Related Lease
+                                            </small>
+
+                                            <strong t-if="payment.lease_id">
+                                                <t t-esc="payment.lease_id.name"/>
+                                            </strong>
+
+                                            <span t-else="" class="text-muted">
+                                                No Related Lease
+                                            </span>
+                                        </div>
+
+                                        <!-- Payment Information -->
+                                        <div class="row g-3">
+
+                                            <div class="col-6">
+                                                <small class="text-muted d-block mb-2">
+                                                    <i class="fa fa-calendar text-primary me-1"/>
+                                                    Due Date
+                                                </small>
+
+                                                <strong>
+                                                    <t t-esc="payment.due_date or '—'"/>
+                                                </strong>
+                                            </div>
+
+                                            <div class="col-6">
+                                                <small class="text-muted d-block mb-2">
+                                                    <i class="fa fa-check-circle text-primary me-1"/>
+                                                    Payment Date
+                                                </small>
+
+                                                <strong>
+                                                    <t t-esc="payment.payment_date or 'Not Paid Yet'"/>
+                                                </strong>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Card Footer -->
+                                    <div class="card-footer bg-white border-top p-3">
+                                        <div class="d-flex justify-content-between align-items-center">
+
+                                            <small class="text-muted">
+                                                <i class="fa fa-shield me-1"/>
+                                                Payment Record
+                                            </small>
+
+                                            <span class="text-primary fw-semibold">
+                                                <t t-if="payment.payment_date">
+                                                    <i class="fa fa-check-circle me-1"/>
+                                                    Completed
+                                                </t>
+                                                <t t-else="">
+                                                    <i class="fa fa-clock-o me-1"/>
+                                                    Awaiting Payment
+                                                </t>
+                                            </span>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </t>
+
+                    </div>
+
+                </t>
+
+                <!-- Empty State -->
+                <t t-if="not payments">
+
+                    <div class="card border-0 shadow-sm rounded-3 text-center py-5 mt-4">
+                        <div class="card-body">
+
+                            <i class="fa fa-credit-card fa-4x text-muted mb-3"/>
+
+                            <h4 class="fw-bold">No Payments Found</h4>
+
+                            <p class="text-muted mb-0">
+                                You don't have any payment records yet.
+                                Please contact your property manager for assistance.
+                            </p>
+
+                        </div>
+                    </div>
+
+                </t>
+
+            </div>
+
+        </t>
+
+    </template>
+
+
+    <!-- My Payments Portal Home Menu -->
+    <template id="portal_my_payments_menu"
+              name="Portal My Home: My payments"
+              inherit_id="portal.portal_my_home"
+              priority="30">
+
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_service_category_enable" t-value="True"/>
+        </xpath>
+
+        <div id="portal_service_category" position="inside">
+
+            <t t-call="portal.portal_docs_entry">
+
+                <t t-set="icon" t-value="'fa fa-credit-card'"/>
+
+                <t t-set="title">My Payments</t>
+
+                <t t-set="text">
+                    Track your rental payments and payment history.
+                </t>
+
+                <t t-set="url" t-value="'/my/payments'"/>
+
+                <t t-set="config_card" t-value="True"/>
+
+                <t t-set="placeholder_count" t-value="'payments_count'"/>
+
+            </t>
+
+        </div>
+
+    </template>
+
+</odoo>
