@@ -16,6 +16,7 @@
         'views/tenant_view.xml',
         'views/crm_lead_custom.xml',
         'views/payment_portal_templates.xml',
+        'views/maintenance_portal_templates.xml',
         'wizards/views/maintenance_request_wizard_view.xml',
         'wizards/views/payment_wizard_view.xml',
         'views/lease_view.xml',
