@@ -10,4 +10,6 @@ access_payment_methods,access.payment.methods,model_payment_methods,,1,1,1,1
 access_maintenance_request,access.maintenance.request,model_maintenance_request,,1,1,1,1
 access_maintenance_request_wizard,access.maintenance.request.wizard,model_maintenance_request_wizard,,1,1,1,1
 access_payment_wizard,access.payment.wizard,model_payment_wizard,,1,1,1,1
+access_maintenance_bulk_assign_wizard,access.maintenance.bulk.assign.wizard,model_maintenance_bulk_assign_wizard,,1,1,1,1
+access_lease_bulk_wizard,access.lease.bulk.wizard,model_lease_bulk_wizard,,1,1,1,1
 

@@ -1,4 +1,5 @@
 <odoo>
+    <!--Tree View -->
     <record id="view_maintenance_methods_tree" model="ir.ui.view">
         <field name="name">maintenance request tree</field>
         <field name="model">maintenance.request</field>
@@ -23,13 +24,14 @@
         </field>
     </record>
 
+    <!--Form View -->
     <record id="view_maintenance_methods_form" model="ir.ui.view">
         <field name="name">maintenance request form</field>
         <field name="model">maintenance.request</field>
         <field name="arch" type="xml">
             <form string="Maintenance Request">
                 <header>
-                    <field name="state" widget="statusbar"/>
+                    <field name="state" widget="statusbar" />
                 </header>
                 <sheet>
                     <div class="oe_title">
@@ -70,6 +72,36 @@
             </form>
         </field>
     </record>
+
+     <!--Cron Auto Check Scheduled Dates -->
+     <record id="_ir_cron_check_scheduled_date" model="ir.cron">
+        <field name="name">Real Estate: Auto Check Scheduled Dates</field>
+        <field name="model_id" ref="model_maintenance_request"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check_scheduled_date()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 01:00:00')"/>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="True"/>
+     </record>
+
+    <!--_cron_send_maintenance_requests -->
+    <record id="_cron_send_maintenance_requests" model="ir.cron">
+        <field name="name">Real Estate: Auto Send Email Requests to Maintenance Users</field>
+        <field name="model_id" ref="model_maintenance_request"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_maintenance_requests()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 01:30:00')"/>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="True"/>
+     </record>
+
+    <!--Window Action -->
     <record id="action_maintenance_requests" model="ir.actions.act_window">
         <field name="name">Maintenance Requests</field>
         <field name="res_model">maintenance.request</field>

@@ -65,6 +65,7 @@
                             <field name="date_joined" readonly="1"/>
                             <field name="date_of_birth" required="1"/>
                             <field name="paid_amount" />
+                            <field name="preferred_payment_method" />
                             <field name="active"/>
                         </group>
                     </group>

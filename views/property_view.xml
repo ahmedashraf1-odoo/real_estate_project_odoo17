@@ -54,6 +54,7 @@
                             <field name="price" groups="real_estate_project.group_property_manager"/>
                             <field name="bedrooms"/>
                             <field name="bathrooms"/>
+                            <field name="property_type"/>
                             <field name="available"/>
                             <field name="created_date"/>
                         </group>
@@ -138,6 +139,28 @@
                 </templates>
             </kanban>
         </field>
+    </record>
+    <!--    # Cron update monthly rent * 10%  -->
+     <record id="_ir_cron_update_monthly_rent" model="ir.cron">
+        <field name="name">Real Estate: Auto Update Monthly Rent</field>
+        <field name="model_id" ref="model_property"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_update_monthly_rent()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">months</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="True"/>
+     </record>
+
+    <!-- Available Property server action -->
+    <record id="action_available_properties" model="ir.actions.server">
+        <field name="name">Available Properties</field>
+        <field name="model_id" ref="model_property"/>
+        <field name="binding_model_id" ref="model_property"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">records.action_available_properties()</field>
     </record>
 
     <!--Property Window action -->

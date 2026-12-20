@@ -1,5 +1,7 @@
+from datetime import timedelta
+
 from odoo import models, fields, api
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, ValidationError
 
 
 class Property(models.Model):
@@ -39,6 +41,36 @@ class Property(models.Model):
         for rec in self:
             active_leases=rec.lease_ids.filtered(lambda lease: lease.state != 'expired' and lease.state != 'cancelled')
             rec.monthly_revenue = sum(active_leases.mapped('monthly_rent'))
+
+    # endregion
+
+    # region Constraints
+    @api.constrains('bedrooms', 'bathrooms')
+    def _check_rooms(self):
+        for rec in self:
+            if rec.bedrooms <= 0 or rec.bathrooms <= 0:
+                raise ValidationError("Number of bedrooms and bathrooms must be positive ")
+
+
+
+
+    @api.constrains('price')
+    def _check_price(self):
+        for rec in self:
+            if rec.price <= 0:
+                raise ValidationError("Price must be positive")
+
+
+
+
+
+
+    @api.constrains('available_from')
+    def _check_available_from(self):
+        today = fields.Date.today()
+        for rec in self:
+            if rec.available_from and rec.available_from < today:
+                raise ValidationError("Available From date cannot be less than today ")
 
     # endregion
 
@@ -123,4 +155,17 @@ class Property(models.Model):
 
 
     # endregion
+
+    # Cron update monthly rent * 10%
+    def _cron_update_monthly_rent(self):
+        properties = self.search([('price', '>', 0)])
+        for rec in properties:
+            rec.price = rec.price * 1.1
+
+
+
+    def action_available_properties(self):
+       for rec in self:
+           rec.available = True
+
 

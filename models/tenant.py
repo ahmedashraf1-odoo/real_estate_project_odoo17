@@ -14,8 +14,10 @@ class Tenant(models.Model):
     city=fields.Char(string=' City')
     date_joined=fields.Date(string=' Date Joined',tracking=1)
     date_of_birth=fields.Date(string=' Date Of Birth')
-    age=fields.Integer(string=' Age')
+    age=fields.Integer(string=' Age',compute='_compute_age')
     notes=fields.Text(string=' Notes')
+    preferred_payment_method = fields.Many2one('payment.methods', string=' Preferred Payment Method')
+
     property_type = fields.Selection([
         ('apartment', 'Apartment'),
         ('house', 'House'),
@@ -27,6 +29,38 @@ class Tenant(models.Model):
     'Relationship between Tenant and Lease'
     lease_ids=fields.One2many('lease','tenant_id',string='Leases')
 
+    _sql_constraints = ([('unique_name', 'UNIQUE(name)', 'Tenant name must be unique.'),('unique_email', 'UNIQUE(email)', 'Tenant email must be unique')])
+
+    # region _compute_age
+    @api.depends('date_of_birth')
+    def _compute_age(self):
+        for rec in self:
+            if rec.date_of_birth:
+                today = fields.Date.today()
+                age = today.year - rec.date_of_birth.year - ((today.month, today.day) < (rec.date_of_birth.month, rec.date_of_birth.day))
+                rec.age = age
+            else:
+                rec.age = 0
+
+
+
+
+
+    @api.constrains('age')
+    def _check_age(self):
+        for rec in self:
+            if rec.age < 20:
+                raise ValidationError("Age cannot be less than 20")
+
+
+
+    @api.constrains('phone', 'mobile')
+    def _check_phone_mobile(self):
+        for rec in self:
+            if rec.phone and rec.mobile and rec.phone == rec.mobile:
+                raise ValidationError("Phone number and mobile number cannot be the same.")
+
+    # endregion
     # region _compute_paid_amount
     paid_amount=fields.Float(string=' Paid Amount',compute='_compute_paid_amount')
 
@@ -60,24 +94,24 @@ class Tenant(models.Model):
     # endregion
 
     # region Override Create
-    @api.model
-    def create(self,vals):
-        if vals.get('date_of_birth'):
-            vals['age'] = fields.Date.today().year - fields.Date.to_date(vals['date_of_birth']).year
+   # @api.model
+    #def create(self,vals):
+        #if vals.get('date_of_birth'):
+        #    vals['age'] = fields.Date.today().year - fields.Date.to_date(vals['date_of_birth']).year
 
-        vals['date_joined']=fields.Date.today()
+       # vals['date_joined']=fields.Date.today()
 
-        return super(Tenant, self).create(vals)
+       # return super(Tenant, self).create(vals)
 
     # endregion
 
     # region Override Write
-    def write(self,vals):
-        if vals.get('date_of_birth'):
-            vals['age'] = fields.Date.today().year - fields.Date.to_date(vals['date_of_birth']).year
-        # if not vals.get('email'):
-        #     raise  ValidationError('Email Is Required')
-        return super(Tenant, self).write(vals)
+    # def write(self,vals):
+    #     if vals.get('date_of_birth'):
+    #         vals['age'] = fields.Date.today().year - fields.Date.to_date(vals['date_of_birth']).year
+    #     # if not vals.get('email'):
+    #     #     raise  ValidationError('Email Is Required')
+    #     return super(Tenant, self).write(vals)
     # endregion
 
     # region Override Copy

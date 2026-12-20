@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 
 
 class LeasePayment(models.Model):
@@ -13,6 +14,23 @@ class LeasePayment(models.Model):
     amount = fields.Float(string='Amount Due', required=True, tracking=True)
     payment_date = fields.Date(string='Payment Date', tracking=True)
     payment_method_id = fields.Many2one('payment.methods', string='Payment Method',)
+
+
+
+
+    @api.constrains('lease_id.tenant_id.preferred_payment_method', 'payment_method_id')
+    def _check_payment_method(self):
+        for rec in self:
+            if rec.lease_id.tenant_id.preferred_payment_method and rec.payment_method_id:
+                if rec.lease_id.tenant_id.preferred_payment_method != rec.payment_method_id:
+                    raise ValidationError("Payment method does not match tenant preferred payment method")
+
+
+
+
+
+
+
 
     @api.model
     def create(self, vals):

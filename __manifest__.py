@@ -4,7 +4,7 @@
     'version': '17.0.1.0.0',
     'license': 'LGPL-3',
     'category': "",
-    'depends': ['base','mail','crm','website','portal'],
+    'depends': ['base','mail','crm','website','portal','base_automation'],
 
     'data': [
         'security/security.xml',
@@ -18,7 +18,12 @@
         'views/payment_portal_templates.xml',
         'views/maintenance_portal_templates.xml',
         'wizards/views/maintenance_request_wizard_view.xml',
+        'wizards/views/maintenance_bulk_wizard.xml',
+        'wizards/views/lease_bulk.xml',
         'wizards/views/payment_wizard_view.xml',
+        'data/mail_template_data.xml',
+        'data/mail_template_maintenance.xml',
+        'data/lease_automation.xml',
         'views/lease_view.xml',
         'data/lease_sequence.xml',
         'data/maintenance.request.sequence.xml',

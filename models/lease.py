@@ -45,13 +45,15 @@ class Lease(models.Model):
     ], string='Status', default='draft', required=True,tracking=1)
 
 
-    start_date = fields.Date(string='Start Date',Tracking=1)
+    start_date = fields.Date(string='Start Date',tracking=1)
     end_date = fields.Date(string='End Date', required=True,tracking=1)
     monthly_rent = fields.Float(string='Monthly Rent')
     deposit_paid = fields.Float(string='Deposit Paid')
     created_by=fields.Many2one('res.users', string='Created By')
-
+    next_payment_date = fields.Date(string='next_payment_date')
+    last_reminder_sent = fields.Date(string='Last Reminder Sent', readonly=True)
     notes=fields.Text(string=' Notes',tracking=1)
+
 
     # region _compute_Duration(Months)
     duration=fields.Integer(string='Duration(Months)',compute='_compute_duration',store=True)
@@ -97,12 +99,15 @@ class Lease(models.Model):
 
     # endregion
 
-    # region _check_dates (@api.constrains)
+    # region @api.constrains)
     @api.constrains('start_date', 'end_date')
     def _check_dates(self):
         for rec in self:
             if rec.start_date and rec.end_date and rec.start_date > rec.end_date:
                 raise ValidationError("End Date must be greater than Start Date")
+
+
+
 
     # endregion
 
@@ -155,3 +160,30 @@ class Lease(models.Model):
         return super(Lease, self).create(vals)
 
     # endregion
+
+
+    def send_reminder_email(self):
+        template_xml_id = 'real_estate_project.email_template_payment_upcoming'
+        if not template_xml_id:
+            return
+
+        template = self.env.ref(template_xml_id, raise_if_not_found=False)
+        if not template:
+            return
+
+        for lease in self:
+            if not lease.tenant_id.email:
+                lease.message_post(body="Could not send reminder: Tenant has no email.")
+                continue
+            template.send_mail(lease.id, force_send=True)
+            lease.last_reminder_sent = fields.Date.today()
+
+
+
+    # Cron Auto Expire Leases
+    def _cron_auto_expire_leases(self):
+        """Scheduled action - expire leases whose end date has passed"""
+        today = fields.Date.today()
+        expired_leases = self.search([('end_date', '<', today),])
+        for lease in expired_leases:
+            lease.write({'state': 'expired'})
