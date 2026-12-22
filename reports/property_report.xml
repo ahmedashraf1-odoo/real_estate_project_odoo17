@@ -1,65 +1,141 @@
-<!--<odoo>-->
-<!--    <template id="property_template" name="Property Template">-->
-<!--        <t t-call="web.html_container">-->
-<!--            <div class="container mt-5">-->
-<!--                <h2 class="mb-4">Properties</h2>-->
-<!--                <div class="row">-->
-<!--                    <t t-foreach="properties" t-as="property">-->
-<!--                        <div class="col-md-4 mb-4">-->
-<!--                            <div class="card shadow-sm">-->
-<!--                                <div class="card-body">-->
-<!--                                    &lt;!&ndash; Property Name &ndash;&gt;-->
-<!--                                    <h4 class="card-title">-->
-<!--                                        <t t-esc="property.name"/>-->
-<!--                                    </h4>-->
-<!--                                    &lt;!&ndash; Description &ndash;&gt;-->
-<!--                                    <p class="card-text">-->
-<!--                                        <t t-esc="property.description"/>-->
-<!--                                    </p>-->
-<!--                                    &lt;!&ndash; Monthly Rent &ndash;&gt;-->
-<!--                                    <p>-->
-<!--                                        <strong>Monthly Rent:</strong>-->
-<!--                                        <t t-esc="property.price"/> EGP-->
-<!--                                    </p>-->
-<!--                                    &lt;!&ndash; Bedrooms &ndash;&gt;-->
-<!--                                    <p>-->
-<!--                                        <strong>Bedrooms:</strong>-->
-<!--                                        <t t-esc="property.bedrooms"/>-->
-<!--                                    </p>-->
-<!--                                    &lt;!&ndash; Property Type &ndash;&gt;-->
-<!--                                    <p>-->
-<!--                                        <strong>Property Type:</strong>-->
-<!--                                        <t t-esc="dict(property._fields['property_type'].selection).get(property.property_type)"/>-->
-<!--                                    </p>-->
-<!--                                    &lt;!&ndash; Availability &ndash;&gt;-->
-<!--                                    <p>-->
-<!--                                        <strong>Status:</strong>-->
-<!--                                        <t t-if="property.available">-->
-<!--                                            <span class="badge bg-success">-->
-<!--                                                Available-->
-<!--                                            </span>-->
-<!--                                        </t>-->
-<!--                                        <t t-else="">-->
-<!--                                            <span class="badge bg-danger">-->
-<!--                                                Not Available-->
-<!--                                            </span>-->
-<!--                                        </t>-->
-<!--                                    </p>-->
-<!--                                </div>-->
+<odoo>
+   <template id="report_property_summary">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Property Summary: <span t-field="o.name"/></h2>
+
+                        <!-- Property Details -->
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <strong>Property Type:</strong>
+                                <span t-field="o.property_type"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Status:</strong>
+                                <t t-if="o.available">
+                                    <span class="badge rounded-pill text-bg-success">Available</span>
+                                </t>
+                                <t t-else="">
+                                    <span class="badge rounded-pill text-bg-danger">Occupied</span>
+                                </t>
+                            </div>
+                        </div>
+
+                        <div class="row mt-2">
+                            <div class="col-6">
+                                <strong>Description:</strong><br/>
+                                <span t-field="o.description"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Area:</strong>
+                                <span t-field="o.square_feet"/> sqft<br/>
+                                <strong>Bedrooms:</strong>
+                                <span t-field="o.bedrooms"/><br/>
+                                <strong>Bathrooms:</strong>
+                                <span t-field="o.bathrooms"/>
+                            </div>
+                        </div>
+
+<!--                        <div class="row mt-4">-->
+<!--                            <div class="col-6">-->
+<!--                                <strong>Occupancy Rate:</strong>-->
+<!--                                <span t-esc="occupancy_rate"/>%-->
+<!--                            </div>-->
+<!--                            <div class="col-6">-->
+<!--                                <strong>Maintenance Cost (6 months):</strong>-->
+<!--                                <span t-esc="maintenance_costs.get(o.id, 0)"-->
+<!--                                      t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>-->
 <!--                            </div>-->
 <!--                        </div>-->
 
-<!--                    </t>-->
-<!--                </div>-->
-<!--            </div>-->
-<!--        </t>-->
-<!--    </template>-->
+                        <!-- Pricing -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h4>Pricing Information</h4>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Monthly Rent:</strong></td>
+                                        <td class="text-end">
+                                            <span t-field="o.price"
+                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </td>
+                                    </tr>
+<!--                                    <tr>-->
+<!--                                        <td><strong>Security Deposit:</strong></td>-->
+<!--                                        <td class="text-end">-->
+<!--                                            <span t-field="o.deposit_required"-->
+<!--                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>-->
+<!--                                        </td>-->
+<!--                                    </tr>-->
+                                </table>
+                            </div>
+                        </div>
 
-<!--    <record id="property_report" model="ir.actions.report">-->
-<!--        <field name="name">Property Report</field>-->
-<!--        <field name="model">property</field>-->
-<!--        <field name="report_type">qweb-pdf</field>-->
-<!--        <field name="report_name">real_estate_project.property_template</field>-->
-<!--        <field name="binding_model_id" ref="model_property"/>-->
-<!--    </record>-->
-<!--</odoo>-->
+                        <!-- Active Lease Info -->
+                        <t t-if="o.lease_ids">
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <h4>Current Lease</h4>
+                                    <t t-set="active_lease" t-value="o.lease_ids.filtered(lambda l: l.state == 'active')[:1]"/>
+                                    <t t-if="active_lease">
+                                        <table class="table table-sm">
+                                            <tr>
+                                                <td><strong>Tenant:</strong></td>
+                                                <td><span t-field="active_lease.tenant_id"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Monthly Rent:</strong></td>
+                                                <td>
+                                                    <span t-field="active_lease.monthly_rent"
+                                                          t-options="{'widget': 'monetary', 'display_currency': active_lease.currency_id}"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Start Date:</strong></td>
+                                                <td><span t-field="active_lease.start_date"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>End Date:</strong></td>
+                                                <td><span t-field="active_lease.end_date"/></td>
+                                            </tr>
+                                        </table>
+                                    </t>
+                                    <t t-else="">
+                                        <p class="text-muted">No active lease</p>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+
+
+
+                        <!-- Footer Note -->
+                        <div class="row mt-5">
+                            <div class="col-12">
+                                <p class="text-muted">
+                                    <small>
+                                        Generated on <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')"/>
+                                    </small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+     <record id="action_report_property_summary" model="ir.actions.report">
+        <field name="name">Property Summary</field>
+        <field name="model">property</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">real_estate_project.report_property_summary</field>
+        <field name="report_file">real_estate_project.report_property_summary</field>
+        <field name="binding_model_id" ref="model_property"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Property Summary - %s' % (object.name)</field>
+    </record>
+
+</odoo>

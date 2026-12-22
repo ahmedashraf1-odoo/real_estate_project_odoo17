@@ -29,7 +29,8 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                        <button name="get_tenant_name" string="Get Tenant Name" type="object" class="oe_highlight"/>
+                    <button name="get_tenant_name" string="Get Tenant Name" type="object" class="oe_highlight"/>
+                    <button name="action_print_tenant_summary" string="Print Tenant Report" type="object" class="oe_highlight" icon="fa-print"/>
                 </header>
                 <sheet>
                      <!-- Smart Buttons -->

@@ -1,0 +1,222 @@
+<odoo>
+
+
+    <template id="report_tenant_summary">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+
+                        <div class="page">
+
+                            <!-- Report Header -->
+                            <div class="text-center mb-4">
+                                <h2 style="color: #2c3e50; font-weight: bold;">
+                                    TENANT SUMMARY REPORT
+                                </h2>
+                                <h4 style="color: #17a2b8;">
+                                    <span t-field="o.name"/>
+                                </h4>
+                                <hr style="border-top: 2px solid #17a2b8;"/>
+                            </div>
+
+                            <!-- Tenant Information -->
+                            <div class="mb-3">
+                                <h4 style="background-color: #2c3e50;
+                                           color: white;
+                                           padding: 8px;">
+                                    Tenant Information
+                                </h4>
+
+                                <table class="table table-sm"
+                                       style="width: 100%; border: 1px solid #dee2e6;">
+                                    <tbody>
+                                        <tr>
+                                            <td style="width: 25%; background-color: #f2f4f6;">
+                                                <strong>Email</strong>
+                                            </td>
+                                            <td style="width: 25%;">
+                                                <span t-field="o.email"/>
+                                            </td>
+                                            <td style="width: 25%; background-color: #f2f4f6;">
+                                                <strong>Phone</strong>
+                                            </td>
+                                            <td style="width: 25%;">
+                                                <span t-field="o.phone"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td style="background-color: #f2f4f6;">
+                                                <strong>Mobile</strong>
+                                            </td>
+                                            <td>
+                                                <span t-field="o.mobile"/>
+                                            </td>
+                                            <td style="background-color: #f2f4f6;">
+                                                <strong>City</strong>
+                                            </td>
+                                            <td>
+                                                <span t-field="o.city"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td style="background-color: #f2f4f6;">
+                                                <strong>Date of Birth</strong>
+                                            </td>
+                                            <td>
+                                                <span t-field="o.date_of_birth"/>
+                                            </td>
+                                            <td style="background-color: #f2f4f6;">
+                                                <strong>Age</strong>
+                                            </td>
+                                            <td>
+                                                <span t-field="o.age"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td style="background-color: #f2f4f6;">
+                                                <strong>Date Joined</strong>
+                                            </td>
+                                            <td>
+                                                <span t-field="o.date_joined"/>
+                                            </td>
+                                            <td style="background-color: #f2f4f6;">
+                                                <strong>Status</strong>
+                                            </td>
+                                            <td>
+                                                <t t-if="o.active">
+                                                    <span style="color: #198754; font-weight: bold;">
+                                                        Active
+                                                    </span>
+                                                </t>
+                                                <t t-else="">
+                                                    <span style="color: #dc3545; font-weight: bold;">
+                                                        Inactive
+                                                    </span>
+                                                </t>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Additional Information -->
+                            <div class="mb-4">
+                                <h4 style="background-color: #2c3e50;
+                                           color: white;
+                                           padding: 8px;">
+                                    Additional Information
+                                </h4>
+
+                                <table class="table table-sm"
+                                       style="width: 100%; border: 1px solid #dee2e6;">
+                                    <tbody>
+                                        <tr>
+                                            <td style="width: 25%; background-color: #f2f4f6;">
+                                                <strong>Property Type</strong>
+                                            </td>
+                                            <td style="width: 25%;">
+                                                <span t-field="o.property_type"/>
+                                            </td>
+                                            <td style="width: 25%; background-color: #f2f4f6;">
+                                                <strong>Preferred Payment Method</strong>
+                                            </td>
+                                            <td style="width: 25%;">
+                                                <span t-field="o.preferred_payment_method"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Lease History -->
+                            <div class="mb-4">
+                                <h4 style="background-color: #2c3e50;
+                                           color: white;
+                                           padding: 8px;">
+                                    Lease History
+                                </h4>
+
+                                <t t-if="o.lease_ids">
+                                    <table class="table table-sm"
+                                           style="width: 100%; border: 1px solid #dee2e6;">
+                                        <thead>
+                                            <tr style="background-color: #e9ecef;">
+                                                <th>Lease Reference</th>
+                                                <th>Property</th>
+                                                <th>Start Date</th>
+                                                <th>End Date</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            <t t-foreach="o.lease_ids" t-as="lease">
+                                                <tr>
+                                                    <td>
+                                                        <span t-field="lease.name"/>
+                                                    </td>
+                                                    <td>
+                                                        <span t-field="lease.property_id"/>
+                                                    </td>
+                                                    <td>
+                                                        <span t-field="lease.start_date"/>
+                                                    </td>
+                                                    <td>
+                                                        <span t-field="lease.end_date"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </t>
+
+                                <t t-else="">
+                                    <p style="color: #6c757d; font-style: italic;">
+                                        No leases found for this tenant.
+                                    </p>
+                                </t>
+                            </div>
+
+                            <!-- Notes -->
+                            <div class="mb-4">
+                                <h4 style="background-color: #2c3e50;
+                                           color: white;
+                                           padding: 8px;">
+                                    Notes
+                                </h4>
+
+                                <div style="border: 1px solid #dee2e6;
+                                            padding: 12px;
+                                            min-height: 60px;">
+                                    <span t-field="o.notes"/>
+                                </div>
+                            </div>
+
+                            <!-- Footer Information -->
+                            <div class="text-center mt-4"
+                                 style="border-top: 1px solid #dee2e6;
+                                        padding-top: 10px;
+                                        color: #6c757d;">
+                                <small>Tenant Summary Report - Real Estate Management System</small>
+                            </div>
+
+                        </div>
+
+                    </t>
+                </t>
+            </t>
+    </template>
+
+     <record id="action_report_tenant_summary" model="ir.actions.report">
+         <field name="name">Tenant Summary</field>
+        <field name="model">tenant</field>
+        <field name="report_type">qweb-pdf</field>
+         <field name="report_name">real_estate_project.report_tenant_summary</field>
+        <field name="report_file">real_estate_project.report_tenant_summary</field>
+        <field name="binding_model_id" ref="model_tenant"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

@@ -29,7 +29,7 @@ class Property(models.Model):
         ('villa', 'Villa'),
         ('commercial', 'Commercial'),
     ],string='Property Type',required=True)
-
+    currency_id = fields.Many2one('res.currency', string='Currency', default=lambda self: self.env.company.currency_id)
     "Relationship between Property and Lease"
     lease_ids=fields.One2many('lease','property_id',string='Leases')
 
@@ -169,3 +169,8 @@ class Property(models.Model):
            rec.available = True
 
 
+
+
+    def action_print_property_summary(self):
+        self.ensure_one()
+        return self.env.ref('real_estate_project.action_report_property_summary').report_action(self)

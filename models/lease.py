@@ -52,6 +52,7 @@ class Lease(models.Model):
     created_by=fields.Many2one('res.users', string='Created By')
     next_payment_date = fields.Date(string='next_payment_date')
     last_reminder_sent = fields.Date(string='Last Reminder Sent', readonly=True)
+    currency_id = fields.Many2one('res.currency', string='Currency', default=lambda self: self.env.company.currency_id)
     notes=fields.Text(string=' Notes',tracking=1)
 
 
@@ -75,6 +76,14 @@ class Lease(models.Model):
         for rec in self:
             rec.total_payment = sum(rec.payment_ids.mapped('amount'))
 
+    # endregion
+
+    # region _compute_total_maintenance_amount
+    total_maintenance_amount = fields.Float(string='Total Maintenance Amount', compute='_compute_total_maintenance_amount', store=True)
+    @api.depends('maintenance_request_ids.total_cost','maintenance_request_ids')
+    def _compute_total_maintenance_amount(self):
+        for rec in self:
+            rec.total_maintenance_amount = sum(rec.maintenance_request_ids.mapped('total_cost'))
     # endregion
 
     # region _compute_active
@@ -187,3 +196,9 @@ class Lease(models.Model):
         expired_leases = self.search([('end_date', '<', today),])
         for lease in expired_leases:
             lease.write({'state': 'expired'})
+
+
+
+    def action_print_lease_summary(self):
+        self.ensure_one()
+        return self.env.ref('real_estate_project.action_report_lease_summary').report_action(self)

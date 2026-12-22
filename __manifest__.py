@@ -4,7 +4,7 @@
     'version': '17.0.1.0.0',
     'license': 'LGPL-3',
     'category': "",
-    'depends': ['base','mail','crm','website','portal','base_automation'],
+    'depends': ['base','mail','crm','website','portal','base_automation','account'],
 
     'data': [
         'security/security.xml',
@@ -33,14 +33,20 @@
         'views/payment_view.xml',
         'views/payment_method_view.xml',
         'views/maintenance_request_view.xml',
-        'views/contact_custom_view.xml'
-        # 'reports/property_report.xml'
+        'views/contact_custom_view.xml',
+        'reports/property_report.xml',
+        'reports/tenant_report.xml',
+        'reports/lease_report.xml',
+        'reports/report_inherit.xml'
 
 
     ],
     'assets': {
         'web.assets_backend': ['real_estate_project/static/src/css/tree.css'
                                ]
+    },
+    'external_dependencies': {
+        'python': ['xlsxwriter'],  # or 'openpyxl'
     },
     'application': True,
 }

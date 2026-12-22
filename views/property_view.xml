@@ -29,6 +29,7 @@
                         <button name="mark_as_available" string="Mark as Available" type="object" invisible="available" class="oe_highlight"/>
                         <button name="mark_as_not_available" string="Mark as not Available" type="object" invisible="not available" class="oe_highlight"/>
                         <button name="display_available_property" string="Display Available Property" type="object"  class="oe_highlight"/>
+                        <button name="action_print_property_summary" string="Print PDF Report" type="object" class="btn-primary"/>
                 </header>
                 <sheet>
                     <!-- Smart Buttons -->
@@ -63,6 +64,7 @@
                             <field name="monthly_revenue"/>
                             <field name="agent_id"/>
                             <field name="available_from"/>
+                            <field name="currency_id"/>
                             <field name="deposit_required"/>
                         </group>
                     </group>

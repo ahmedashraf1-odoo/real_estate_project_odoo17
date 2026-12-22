@@ -1,0 +1,173 @@
+<odoo>
+        <template id="report_lease_summary">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+
+                        <div class="page">
+
+                            <!-- Title -->
+                            <div class="text-center mb-4">
+                                <h2 class="mb-1">Lease Summary Report</h2>
+                                <h5 class="text-muted">
+                                    <span t-field="o.name"/>
+                                </h5>
+                            </div>
+
+                            <!-- Lease Information -->
+                            <h5 class="border-bottom pb-1 mt-4 mb-2">Lease Information</h5>
+                            <table class="table table-sm table-bordered mb-4" style="page-break-inside: avoid;">
+                                <tbody>
+                                    <tr>
+                                        <td class="bg-light fw-bold" style="width: 20%;">Lease Reference</td>
+                                        <td style="width: 30%;"><span t-field="o.name"/></td>
+                                        <td class="bg-light fw-bold" style="width: 20%;">Status</td>
+                                        <td style="width: 30%;"><span t-field="o.state"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="bg-light fw-bold">Start Date</td>
+                                        <td><span t-field="o.start_date"/></td>
+                                        <td class="bg-light fw-bold">End Date</td>
+                                        <td><span t-field="o.end_date"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="bg-light fw-bold">Duration (Months)</td>
+                                        <td colspan="3"><span t-field="o.duration"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Property and Tenant -->
+                            <h5 class="border-bottom pb-1 mt-4 mb-2">Property And Tenant Information</h5>
+                            <table class="table table-sm table-bordered mb-4" style="page-break-inside: avoid;">
+                                <tbody>
+                                    <tr>
+                                        <td class="bg-light fw-bold" style="width: 20%;">Property</td>
+                                        <td style="width: 30%;"><span t-field="o.property_id"/></td>
+                                        <td class="bg-light fw-bold" style="width: 20%;">Tenant</td>
+                                        <td style="width: 30%;"><span t-field="o.tenant_id"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Rent and Deposit -->
+                            <h5 class="border-bottom pb-1 mt-4 mb-2">Monthly Rent And Deposit Paid</h5>
+                            <table class="table table-sm table-bordered mb-4" style="page-break-inside: avoid;">
+                                <tbody>
+                                    <tr>
+                                        <td class="bg-light fw-bold" style="width: 20%;">Monthly Rent</td>
+                                        <td class="text-end" style="width: 30%;">
+                                            <span t-field="o.monthly_rent"
+                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                        <td class="bg-light fw-bold" style="width: 20%;">Deposit Paid</td>
+                                        <td class="text-end" style="width: 30%;">
+                                            <span t-field="o.deposit_paid"
+                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Payments -->
+                            <h5 class="border-bottom pb-1 mt-4 mb-2">Payments</h5>
+                            <t t-if="o.payment_ids">
+                                <table class="table table-sm table-bordered mb-2">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Payment</th>
+                                            <th class="text-end" style="width: 30%;">Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="o.payment_ids" t-as="payment">
+                                            <tr>
+                                                <td><span t-field="payment.display_name"/></td>
+                                                <td class="text-end">
+                                                    <span t-field="payment.amount"
+                                                          t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="fw-bold bg-light">
+                                            <td class="text-end">Total Payments</td>
+                                            <td class="text-end">
+                                                <span t-field="o.total_payment"
+                                                      t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </t>
+                            <t t-else="">
+                                <p class="text-muted fst-italic">No payments found for this lease.</p>
+                                <p class="fw-bold text-end">
+                                    Total Payments:
+                                    <span t-field="o.total_payment"
+                                          t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                </p>
+                            </t>
+
+                            <!-- Maintenance -->
+                            <h5 class="border-bottom pb-1 mt-4 mb-2">Maintenance Requests</h5>
+                            <t t-if="o.maintenance_request_ids">
+                                <table class="table table-sm table-bordered mb-2">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Maintenance Request</th>
+                                            <th class="text-end" style="width: 30%;">Total Cost</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="o.maintenance_request_ids" t-as="request">
+                                            <tr>
+                                                <td><span t-field="request.display_name"/></td>
+                                                <td class="text-end">
+                                                    <span t-field="request.total_cost"
+                                                          t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="fw-bold bg-light">
+                                            <td class="text-end">Total Maintenance Cost</td>
+                                            <td class="text-end">
+                                                <span t-field="o.total_maintenance_amount"
+                                                      t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </t>
+                            <t t-else="">
+                                <p class="text-muted fst-italic">No maintenance requests found for this lease.</p>
+                                <p class="fw-bold text-end">
+                                    Total Maintenance Cost:
+                                    <span t-field="o.total_maintenance_amount"
+                                          t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                </p>
+                            </t>
+
+                        </div>
+
+                    </t>
+                </t>
+            </t>
+    </template>
+
+
+    <!-- Report Action -->
+    <record id="action_report_lease_summary" model="ir.actions.report">
+        <field name="name">Lease Summary</field>
+        <field name="model">lease</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">real_estate_project.report_lease_summary</field>
+        <field name="report_file">real_estate_project.report_lease_summary</field>
+        <field name="binding_model_id" ref="model_lease"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

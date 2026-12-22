@@ -147,3 +147,8 @@ class Tenant(models.Model):
             'context': {'default_tenant_id': self.id}
         }
     # endregion
+
+    def action_print_tenant_summary(self):
+        return self.env.ref(
+            'real_estate_project.action_report_tenant_summary'
+        ).report_action(self)
