@@ -32,7 +32,8 @@ class Property(models.Model):
     currency_id = fields.Many2one('res.currency', string='Currency', default=lambda self: self.env.company.currency_id)
     "Relationship between Property and Lease"
     lease_ids=fields.One2many('lease','property_id',string='Leases')
-
+    external_id=fields.Char(string='External ID')
+    created_from_api=fields.Boolean(string='Created By API ',readonly=True)
     # region _compute_monthly_revenue
     monthly_revenue = fields.Float(string='Monthly Revenue',compute='_compute_monthly_revenue')
 
@@ -77,8 +78,8 @@ class Property(models.Model):
     # region mark_as_available
     def mark_as_available(self):
         """Mark property as available"""
-        if not self.env.user.has_group('real_estate_project.group_property_manager'):
-            raise AccessError("Only Property Managers can mark properties as available.")
+        # if not self.env.user.has_group('real_estate_project.group_property_manager'):
+        #     raise AccessError("Only Property Managers can mark properties as available.")
         for rec in self:
             rec.write({'available': True, 'description':rec.name})
 
@@ -174,3 +175,12 @@ class Property(models.Model):
     def action_print_property_summary(self):
         self.ensure_one()
         return self.env.ref('real_estate_project.action_report_property_summary').report_action(self)
+
+
+
+    def action_export_excel(self):
+        return {
+            'type': 'ir.actions.act_url',
+            'url': f'/real_estate/property/excel_export/{self.id}',
+            'target': 'self',
+        }

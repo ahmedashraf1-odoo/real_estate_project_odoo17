@@ -30,6 +30,7 @@
                         <button name="mark_as_not_available" string="Mark as not Available" type="object" invisible="not available" class="oe_highlight"/>
                         <button name="display_available_property" string="Display Available Property" type="object"  class="oe_highlight"/>
                         <button name="action_print_property_summary" string="Print PDF Report" type="object" class="btn-primary"/>
+                        <button name="action_export_excel" string="Download Excel Report" type="object" class="btn-primary"/>
                 </header>
                 <sheet>
                     <!-- Smart Buttons -->
@@ -58,6 +59,8 @@
                             <field name="property_type"/>
                             <field name="available"/>
                             <field name="created_date"/>
+                            <field name="external_id" />
+                            <field name="created_from_api" />
                         </group>
                         <group string="Additional Info">
                             <field name="square_feet"/>
@@ -105,6 +108,7 @@
                 <!-- Filter -->
                 <filter name="is_available" string="Available" domain="[('available','=',True)]"/>
                 <filter name="is_not_available" string="Not Available" domain="[('available','=',False)]"/>
+                <filter name="is_created_by_api" string="Created By API" domain="[('created_from_api','=',True)]"/>
                 <!-- Group By  -->
                 <filter name="property_type" string="Property Type" context="{'group_by':'property_type'}"/>
                 <filter name="Availability" string="Availability" context="{'group_by':'available'}"/>

@@ -21,6 +21,7 @@
         'wizards/views/maintenance_bulk_wizard.xml',
         'wizards/views/lease_bulk.xml',
         'wizards/views/payment_wizard_view.xml',
+        'wizards/views/lease_report_wizard_view.xml',
         'data/mail_template_data.xml',
         'data/mail_template_maintenance.xml',
         'data/lease_automation.xml',

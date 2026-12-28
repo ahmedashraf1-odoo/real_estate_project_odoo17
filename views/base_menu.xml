@@ -42,5 +42,10 @@
         name="Maintenance Requests"
         parent="real_estate_root_menu"
     />
+    <menuitem
+        id="menu_real_estate_reports"
+        name="Reporting"
+        parent="real_estate_root_menu"
+        />
 
 </odoo>

@@ -17,17 +17,20 @@ class Tenant(models.Model):
     age=fields.Integer(string=' Age',compute='_compute_age')
     notes=fields.Text(string=' Notes')
     preferred_payment_method = fields.Many2one('payment.methods', string=' Preferred Payment Method')
+    created_from_api=fields.Boolean(string='Created By API ',readonly=True)
 
     property_type = fields.Selection([
         ('apartment', 'Apartment'),
         ('house', 'House'),
         ('villa', 'Villa'),
         ('commercial', 'Commercial'),
-    ], string='Property Type', required=True)
+    ], string='Property Type')
     active = fields.Boolean(string=' Active', default=True)
     user_id = fields.Many2one('res.users', string='Related User', index=True)
     'Relationship between Tenant and Lease'
     lease_ids=fields.One2many('lease','tenant_id',string='Leases')
+
+    external_id=fields.Char(string='External ID')
 
     _sql_constraints = ([('unique_name', 'UNIQUE(name)', 'Tenant name must be unique.'),('unique_email', 'UNIQUE(email)', 'Tenant email must be unique')])
 
@@ -152,3 +155,12 @@ class Tenant(models.Model):
         return self.env.ref(
             'real_estate_project.action_report_tenant_summary'
         ).report_action(self)
+
+
+
+    def action_export_excel(self):
+        return {
+            'type': 'ir.actions.act_url',
+            'url': f'/real_estate/tenant/excel_export/{self.id}',
+            'target': 'self',
+        }

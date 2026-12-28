@@ -31,6 +31,8 @@
                 <header>
                     <button name="get_tenant_name" string="Get Tenant Name" type="object" class="oe_highlight"/>
                     <button name="action_print_tenant_summary" string="Print Tenant Report" type="object" class="oe_highlight" icon="fa-print"/>
+                    <button name="action_export_excel" string="Download Excel Report" type="object" class="btn-primary"/>
+
                 </header>
                 <sheet>
                      <!-- Smart Buttons -->
@@ -57,16 +59,18 @@
                             <field name="phone"/>
                             <field name="mobile"/>
                             <field name="city"/>
+                            <field name="date_of_birth" required="1"/>
                             <field name="age" readonly="1"/>
+                            <field name="date_joined" readonly="1"/>
 
                         </group>
                         <group >
                             <field name="user_id"/>
                             <field name="property_type"/>
-                            <field name="date_joined" readonly="1"/>
-                            <field name="date_of_birth" required="1"/>
                             <field name="paid_amount" />
                             <field name="preferred_payment_method" />
+                            <field name="external_id" />
+                            <field name="created_from_api" />
                             <field name="active"/>
                         </group>
                     </group>
@@ -108,6 +112,8 @@
                 <field name="phone"/>
                 <!-- Filter -->
                 <filter name="active" string="Active" domain="[('active','=',True)]"/>
+                <filter name="is_created_by_api" string="Created By API" domain="[('created_from_api','=',True)]"/>
+
                 <!-- Group By  -->
                 <filter name="Active" string="Active" context="{'group_by':'active'}"/>
 
